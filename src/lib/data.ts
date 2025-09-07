@@ -1,22 +1,43 @@
-import type { PortfolioItem, Service, Testimonial } from '@/lib/types';
-import { Code, Megaphone, Paintbrush } from 'lucide-react';
+import type { PortfolioItem, Service, Testimonial, ClientLogo, TeamMember, ProcessStep } from '@/lib/types';
+import { Code, Megaphone, Paintbrush, Bot, BarChart, ShieldCheck } from 'lucide-react';
 
 export const services: Service[] = [
   {
     title: 'Web Design',
     description: 'We create stunning, user-friendly websites that are tailored to your brand and business goals.',
     icon: Paintbrush,
+    details: 'Our design process is collaborative and iterative. We start with understanding your brand and audience to create wireframes and mockups that align with your vision. We focus on creating intuitive user experiences (UX) and beautiful user interfaces (UI) that are both aesthetically pleasing and functional.'
   },
   {
     title: 'Web Development',
     description: 'Our team builds fast, scalable, and secure web applications using the latest technologies.',
     icon: Code,
+    details: 'We specialize in modern web technologies like Next.js, React, and Node.js. Whether you need a simple marketing site or a complex web application with a custom backend, our development team has the expertise to deliver high-quality, performant, and maintainable code.'
   },
   {
     title: 'Digital Marketing',
     description: 'We help you reach your target audience and grow your business through effective digital marketing strategies.',
     icon: Megaphone,
+    details: 'Our digital marketing services include Search Engine Optimization (SEO), Pay-Per-Click (PPC) advertising, social media marketing, and content strategy. We create data-driven campaigns designed to increase your online visibility, drive traffic, and generate leads.'
   },
+  {
+    title: 'Branding',
+    description: 'We build strong, memorable brands that connect with your audience and set you apart from the competition.',
+    icon: Paintbrush,
+    details: "A strong brand is more than just a logo. We help you develop a complete brand identity, including your mission, vision, voice, and visual style. From logo design to comprehensive brand guidelines, we\'ll equip you with the tools to maintain a consistent and powerful brand presence."
+  },
+  {
+    title: 'AI Integration',
+    description: 'Leverage the power of artificial intelligence to automate tasks, gain insights, and create innovative features.',
+    icon: Bot,
+    details: "We can integrate cutting-edge AI models into your products and workflows. From intelligent chatbots and content generation to data analysis and predictive modeling, we\'ll help you unlock the potential of AI to enhance your business operations and customer experiences."
+  },
+  {
+    title: 'Analytics & SEO',
+    description: 'Make data-driven decisions and climb search rankings with our analytics and SEO expertise.',
+    icon: BarChart,
+    details: 'Understand your users and improve your online visibility. We set up advanced analytics to track key metrics and provide actionable insights. Our SEO strategies are designed to improve your search engine rankings, drive organic traffic, and put you ahead of the competition.'
+  }
 ];
 
 export const portfolioItems: PortfolioItem[] = [
@@ -25,8 +46,8 @@ export const portfolioItems: PortfolioItem[] = [
     slug: 'innovate-corp',
     title: 'Innovate Corp.',
     category: 'Web Design',
-    description: 'A complete redesign of the Innovate Corp. marketing website to improve user engagement and lead generation. The project involved creating a new visual identity and a responsive, component-based design system.',
-    longDescription: 'The goal was to create a modern and professional website that would reflect Innovate Corp\'s brand values. We focused on a clean layout, intuitive navigation, and compelling calls-to-action. The new design resulted in a 40% increase in user engagement and a 25% increase in lead conversions. The tech stack included Next.js, TypeScript, and Tailwind CSS for a high-performance and maintainable codebase.',
+    description: 'A complete redesign of the Innovate Corp. marketing website to improve user engagement and lead generation.',
+    longDescription: "The goal was to create a modern and professional website that would reflect Innovate Corp's brand values. We focused on a clean layout, intuitive navigation, and compelling calls-to-action. The new design resulted in a 40% increase in user engagement and a 25% increase in lead conversions. The tech stack included Next.js, TypeScript, and Tailwind CSS for a high-performance and maintainable codebase.",
     imageUrl: 'https://picsum.photos/800/600?random=1',
     tags: ['Next.js', 'TypeScript', 'Tailwind CSS', 'UI/UX'],
     status: 'published',
@@ -47,7 +68,7 @@ export const portfolioItems: PortfolioItem[] = [
     slug: 'e-com-store',
     title: 'E-Com Store',
     category: 'Branding',
-    description: 'A comprehensive branding and identity project for a new e-commerce startup, including logo design, color palette, and style guide.',
+    description: 'A comprehensive branding and identity project for a new e-commerce startup.',
     longDescription: 'We worked closely with the E-Com Store team to develop a brand identity that would resonate with their target audience. The process included market research, mood boarding, and multiple design iterations. The final result is a vibrant and memorable brand that sets them apart from the competition.',
     imageUrl: 'https://picsum.photos/800/600?random=3',
     tags: ['Branding', 'Logo Design', 'Illustration', 'Marketing'],
@@ -64,9 +85,31 @@ export const portfolioItems: PortfolioItem[] = [
     tags: ['PWA', 'React', 'Firebase', 'Mobile'],
     status: 'draft',
   },
+  {
+    id: '5',
+    slug: 'health-ai-platform',
+    title: 'Health AI Platform',
+    category: 'AI Integration',
+    description: 'An AI-powered platform for personalized health recommendations.',
+    longDescription: 'This platform uses machine learning to analyze user health data and provide personalized fitness and nutrition plans. We integrated a generative AI model to create customized workout descriptions and meal suggestions. The project involved complex data handling and a focus on user privacy and security.',
+    imageUrl: 'https://picsum.photos/800/600?random=8',
+    tags: ['AI', 'Machine Learning', 'Next.js', 'Python'],
+    status: 'published',
+  },
+  {
+    id: '6',
+    slug: 'travel-co-seo',
+    title: 'TravelCo SEO Overhaul',
+    category: 'Analytics & SEO',
+    description: 'A complete SEO and content strategy overhaul for a major travel booking website.',
+    longDescription: "TravelCo was facing declining organic traffic. We conducted a thorough technical SEO audit, keyword research, and competitor analysis. Based on our findings, we developed a content strategy and implemented on-page and off-page SEO optimizations. Within six months, organic traffic increased by 150%, and the site ranked on the first page for several high-value keywords.",
+    imageUrl: 'https://picsum.photos/800/600?random=9',
+    tags: ['SEO', 'Content Strategy', 'Analytics', 'Marketing'],
+    status: 'published',
+  },
 ];
 
-export const featuredPortfolio: PortfolioItem[] = portfolioItems.slice(0, 3);
+export const featuredPortfolio: PortfolioItem[] = portfolioItems.filter(p => p.status === 'published').slice(0, 3);
 
 export const testimonials: Testimonial[] = [
     {
@@ -86,5 +129,69 @@ export const testimonials: Testimonial[] = [
         title: 'Marketing Director, E-Com Store',
         quote: 'The branding they created for us is simply perfect. It captures our essence and has been incredibly well-received by our customers. Their creativity is off the charts.',
         avatarUrl: 'https://picsum.photos/100/100?random=7',
+    }
+];
+
+export const clientLogos: ClientLogo[] = [
+    { src: 'https://picsum.photos/140/30?grayscale&random=10', alt: 'Client Logo 1', width: 140, height: 30 },
+    { src: 'https://picsum.photos/140/30?grayscale&random=11', alt: 'Client Logo 2', width: 140, height: 30 },
+    { src: 'https://picsum.photos/140/30?grayscale&random=12', alt: 'Client Logo 3', width: 140, height: 30 },
+    { src: 'https://picsum.photos/140/30?grayscale&random=13', alt: 'Client Logo 4', width: 140, height: 30 },
+    { src: 'https://picsum.photos/140/30?grayscale&random=14', alt: 'Client Logo 5', width: 140, height: 30 },
+    { src: 'https://picsum.photos/140/30?grayscale&random=15', alt: 'Client Logo 6', width: 140, height: 30 },
+];
+
+export const teamMembers: TeamMember[] = [
+    {
+        name: 'John Doe',
+        role: 'Lead Developer',
+        avatarUrl: 'https://picsum.photos/200/200?random=20',
+        bio: 'John is a passionate developer with over 10 years of experience in building scalable and robust web applications.'
+    },
+    {
+        name: 'Jane Smith',
+        role: 'Creative Director',
+        avatarUrl: 'https://picsum.photos/200/200?random=21',
+        bio: 'Jane leads our creative team with a keen eye for design and a passion for creating beautiful and intuitive user experiences.'
+    },
+    {
+        name: 'Mike Johnson',
+        role: 'Marketing Strategist',
+        avatarUrl: 'https://picsum.photos/200/200?random=22',
+        bio: 'Mike is a data-driven marketer who excels at creating strategies that drive growth and engagement for our clients.'
+    },
+    {
+        name: 'Emily White',
+        role: 'Project Manager',
+        avatarUrl: 'https://picsum.photos/200/200?random=23',
+        bio: 'Emily ensures our projects run smoothly from start to finish, keeping everything on time and on budget.'
+    }
+];
+
+export const processSteps: ProcessStep[] = [
+    {
+        step: 1,
+        title: 'Discovery & Strategy',
+        description: "We start by diving deep into your business, goals, and target audience. This phase is all about listening and planning. We define the project scope, create a strategic roadmap, and align on the key performance indicators (KPIs) for success."
+    },
+    {
+        step: 2,
+        title: 'Design & Prototyping',
+        description: "Next, our creative team gets to work. We translate the strategy into wireframes, mockups, and interactive prototypes. You'll get a clear vision of the final product, and we'll refine the design based on your feedback until it's perfect."
+    },
+    {
+        step: 3,
+        title: 'Development & Implementation',
+        description: "With the design approved, our developers bring it to life, writing clean, efficient, and scalable code. We follow best practices to build a high-quality product, and you'll be kept in the loop with regular progress updates."
+    },
+    {
+        step: 4,
+        title: 'Testing & Quality Assurance',
+        description: "We're obsessed with quality. Our QA team rigorously tests the project across different devices and browsers to ensure it's bug-free, performant, and secure. We don't launch until we're confident it meets our high standards."
+    },
+    {
+        step: 5,
+        title: 'Launch & Optimization',
+        description: "Go-live is just the beginning. We manage the deployment process to ensure a smooth launch. Post-launch, we monitor performance, analyze data, and provide ongoing support and optimization to ensure your continued success."
     }
 ];

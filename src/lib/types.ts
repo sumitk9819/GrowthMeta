@@ -4,6 +4,7 @@ export interface Service {
   title: string;
   description: string;
   icon: LucideIcon;
+  details: string;
 }
 
 export interface PortfolioItem {
@@ -23,4 +24,24 @@ export interface Testimonial {
     title: string;
     quote: string;
     avatarUrl: string;
+}
+
+export interface ClientLogo {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+}
+
+export interface TeamMember {
+    name: string;
+    role: string;
+    avatarUrl: string;
+    bio: string;
+}
+
+export interface ProcessStep {
+    step: number;
+    title: string;
+    description: string;
 }
