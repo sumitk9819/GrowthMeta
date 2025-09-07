@@ -1,7 +1,7 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useFormState } from 'react-dom';
+import { useActionState } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { useEffect } from 'react';
@@ -33,7 +33,7 @@ type FormData = z.infer<typeof formSchema>;
 
 export default function ContactPage() {
   const { toast } = useToast();
-  const [state, formAction] = useFormState(submitInquiry, { message: '', success: false });
+  const [state, formAction] = useActionState(submitInquiry, { message: '', success: false });
 
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
