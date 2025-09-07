@@ -8,7 +8,8 @@ import {
   Settings,
   Users,
   Image as ImageIcon,
-  BookText
+  BookText,
+  Menu
 } from 'lucide-react';
 
 import { Badge } from '@/components/ui/badge';
@@ -48,7 +49,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           <div className="flex h-14 items-center border-b px-4 lg:h-[60px] lg:px-6">
             <Link href="/" className="flex items-center gap-2 font-semibold font-headline">
               <Package2 className="h-6 w-6 text-primary" />
-              <span className="">AgencyFlow</span>
+              <span className="">Growth Meta</span>
             </Link>
             <Button variant="outline" size="icon" className="ml-auto h-8 w-8">
               <Bell className="h-4 w-4" />
@@ -99,7 +100,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               <nav className="grid gap-2 text-lg font-medium">
                 <Link href="#" className="flex items-center gap-2 text-lg font-semibold mb-4">
                   <Package2 className="h-6 w-6 text-primary" />
-                  <span className="sr-only">AgencyFlow</span>
+                  <span className="sr-only">Growth Meta</span>
                 </Link>
                  {navItems.map(item => (
                     <Link

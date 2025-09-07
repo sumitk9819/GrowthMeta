@@ -6,9 +6,9 @@ import Header from '@/components/layout/header';
 import Footer from '@/components/layout/footer';
 
 export const metadata: Metadata = {
-  title: 'AgencyFlow - Crafting Digital Excellence',
-  description: 'A modern agency showcasing services and portfolio.',
-  keywords: ['digital agency', 'web design', 'branding', 'marketing', 'web development'],
+  title: 'Growth Meta - Crafting Digital Excellence',
+  description: 'A modern digital agency specializing in web design, development, branding, and marketing to elevate your online presence and drive growth.',
+  keywords: ['digital agency', 'web design', 'web development', 'branding', 'marketing', 'SEO', 'AI integration', 'Growth Meta'],
 };
 
 export default function RootLayout({

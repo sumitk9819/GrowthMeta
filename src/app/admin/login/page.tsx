@@ -17,7 +17,7 @@ export default function LoginPage() {
           <form action="/admin/dashboard" className="grid gap-4">
             <div className="grid gap-2">
               <Label htmlFor="email">Email</Label>
-              <Input id="email" type="email" placeholder="m@example.com" required defaultValue="admin@agencyflow.com" />
+              <Input id="email" type="email" placeholder="m@example.com" required defaultValue="admin@growthmeta.com" />
             </div>
             <div className="grid gap-2">
               <div className="flex items-center">

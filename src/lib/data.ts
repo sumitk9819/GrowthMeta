@@ -1,4 +1,4 @@
-import type { PortfolioItem, Service, Testimonial, ClientLogo, TeamMember, ProcessStep } from '@/lib/types';
+import type { PortfolioItem, Service, Testimonial, ClientLogo, TeamMember, ProcessStep, FAQ } from '@/lib/types';
 import { Code, Megaphone, Paintbrush, Bot, BarChart, ShieldCheck } from 'lucide-react';
 
 export const services: Service[] = [
@@ -24,13 +24,13 @@ export const services: Service[] = [
     title: 'Branding',
     description: 'We build strong, memorable brands that connect with your audience and set you apart from the competition.',
     icon: Paintbrush,
-    details: "A strong brand is more than just a logo. We help you develop a complete brand identity, including your mission, vision, voice, and visual style. From logo design to comprehensive brand guidelines, we\'ll equip you with the tools to maintain a consistent and powerful brand presence."
+    details: "A strong brand is more than just a logo. We help you develop a complete brand identity, including your mission, vision, voice, and visual style. From logo design to comprehensive brand guidelines, we'll equip you with the tools to maintain a consistent and powerful brand presence."
   },
   {
     title: 'AI Integration',
     description: 'Leverage the power of artificial intelligence to automate tasks, gain insights, and create innovative features.',
     icon: Bot,
-    details: "We can integrate cutting-edge AI models into your products and workflows. From intelligent chatbots and content generation to data analysis and predictive modeling, we\'ll help you unlock the potential of AI to enhance your business operations and customer experiences."
+    details: "We can integrate cutting-edge AI models into your products and workflows. From intelligent chatbots and content generation to data analysis and predictive modeling, we'll help you unlock the potential of AI to enhance your business operations and customer experiences."
   },
   {
     title: 'Analytics & SEO',
@@ -115,7 +115,7 @@ export const testimonials: Testimonial[] = [
     {
         name: 'Sarah Johnson',
         title: 'CEO, Innovate Corp.',
-        quote: 'AgencyFlow transformed our online presence. Their attention to detail and creative vision are second to none. The new website has been a game-changer for our business.',
+        quote: 'Growth Meta transformed our online presence. Their attention to detail and creative vision are second to none. The new website has been a game-changer for our business.',
         avatarUrl: 'https://picsum.photos/100/100?random=5',
     },
     {
@@ -182,16 +182,39 @@ export const processSteps: ProcessStep[] = [
     {
         step: 3,
         title: 'Development & Implementation',
-        description: "With the design approved, our developers bring it to life, writing clean, efficient, and scalable code. We follow best practices to build a high-quality product, and you'll be kept in the loop with regular progress updates."
+        description: "With the design approved, our developers bring it to life, writing clean, efficient, and scalable code. We follow best practices to build a high-quality product, and you will be kept in the loop with regular progress updates."
     },
     {
         step: 4,
         title: 'Testing & Quality Assurance',
-        description: "We're obsessed with quality. Our QA team rigorously tests the project across different devices and browsers to ensure it's bug-free, performant, and secure. We don't launch until we're confident it meets our high standards."
+        description: "We're obsessed with quality. Our QA team rigorously tests the project across different devices and browsers to ensure it's bug-free, performant, and secure. We do not launch until we're confident it meets our high standards."
     },
     {
         step: 5,
         title: 'Launch & Optimization',
         description: "Go-live is just the beginning. We manage the deployment process to ensure a smooth launch. Post-launch, we monitor performance, analyze data, and provide ongoing support and optimization to ensure your continued success."
     }
+];
+
+export const faqs: FAQ[] = [
+  {
+    question: "What types of services do you offer?",
+    answer: "We offer a comprehensive suite of digital services, including custom web design and development, branding, digital marketing (SEO, PPC, social media), and AI integration. Our goal is to be your one-stop shop for digital excellence."
+  },
+  {
+    question: "How long does a typical website project take?",
+    answer: "The timeline for a website project varies depending on its complexity. A basic marketing site might take 4-6 weeks, while a complex web application could take 3-6 months or more. We establish a detailed timeline during the initial discovery phase."
+  },
+  {
+    question: "How much does a new website cost?",
+    answer: "The cost is also dependent on the project's scope. We provide custom quotes after our initial consultation and discovery phase. We offer flexible pricing models to accommodate different budgets and needs, from startups to enterprise-level clients."
+  },
+  {
+    question: "Will my website be mobile-friendly?",
+    answer: "Absolutely. Every website we build is fully responsive, meaning it will look and function perfectly on all devices, including desktops, tablets, and smartphones. A mobile-first approach is a core part of our design and development process."
+  },
+  {
+    question: "Do you provide ongoing support and maintenance?",
+    answer: "Yes, we offer ongoing support and maintenance packages to ensure your website remains secure, up-to-date, and performant. We believe in building long-term partnerships with our clients to support their continued growth."
+  }
 ];

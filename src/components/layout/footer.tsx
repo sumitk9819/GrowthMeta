@@ -10,7 +10,7 @@ export default function Footer() {
           <div className="space-y-4">
             <Link href="/" className="flex items-center space-x-2">
               <Icons.logo className="h-8 w-8 text-primary" />
-              <span className="text-xl font-bold font-headline">AgencyFlow</span>
+              <span className="text-xl font-bold font-headline">Growth Meta</span>
             </Link>
             <p className="text-muted-foreground">Crafting Digital Excellence</p>
           </div>
@@ -42,7 +42,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="mt-8 border-t pt-6 text-center text-sm text-muted-foreground">
-          <p>&copy; {new Date().getFullYear()} AgencyFlow. All Rights Reserved.</p>
+          <p>&copy; {new Date().getFullYear()} Growth Meta. All Rights Reserved.</p>
         </div>
       </div>
     </footer>

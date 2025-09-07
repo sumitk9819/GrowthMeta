@@ -21,7 +21,7 @@ export interface PortfolioItem {
 
 export interface Testimonial {
     name: string;
-    title: string;
+    title:string;
     quote: string;
     avatarUrl: string;
 }
@@ -44,4 +44,9 @@ export interface ProcessStep {
     step: number;
     title: string;
     description: string;
+}
+
+export interface FAQ {
+  question: string;
+  answer: string;
 }

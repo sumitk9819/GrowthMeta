@@ -68,7 +68,7 @@ export default function ContactPage() {
       <div className="text-center space-y-4 mb-12">
         <h1 className="text-4xl md:text-5xl font-bold font-headline text-primary">Get in Touch</h1>
         <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
-          Have a project in mind? We&apos;d love to hear from you. Fill out the form below or reach out to us directly.
+          Have a project in mind? We'd love to hear from you. Fill out the form below or reach out to us directly.
         </p>
       </div>
       <div className="grid md:grid-cols-2 gap-12 max-w-6xl mx-auto">
@@ -87,7 +87,7 @@ export default function ContactPage() {
                     <Mail className="h-8 w-8 text-primary"/>
                     <div>
                         <CardTitle className="font-headline">Email</CardTitle>
-                        <CardDescription className="text-muted-foreground">hello@agencyflow.com</CardDescription>
+                        <CardDescription className="text-muted-foreground">hello@growthmeta.com</CardDescription>
                     </div>
                 </CardHeader>
             </Card>
