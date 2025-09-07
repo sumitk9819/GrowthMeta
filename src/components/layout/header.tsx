@@ -2,16 +2,30 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, User, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { useState } from 'react';
 
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Icons } from '@/components/icons';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 
 const navLinks = [
   { href: '/', label: 'Home' },
-  { href: '/services', label: 'Services' },
+  { 
+    href: '/services', 
+    label: 'Services',
+    subLinks: [
+        { href: '/services/seo', label: 'Search Engine Optimization' },
+        { href: '/services/ppc', label: 'Pay-Per-Click Advertising' },
+        { href: '/services/social', label: 'Social Media Management' },
+    ]
+  },
   { href: '/portfolio', label: 'Portfolio' },
   { href: '/why-us', label: 'Why Us' },
   { href: '/contact', label: 'Contact' },
@@ -23,36 +37,53 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container flex h-16 items-center">
-        <Link href="/" className="mr-6 flex items-center space-x-2">
-          <Icons.logo className="h-6 w-6 text-primary" />
-          <span className="font-bold sm:inline-block font-headline">Growth Meta</span>
+      <div className="container flex h-20 items-center justify-between">
+        <Link href="/" className="flex items-center space-x-2">
+          <Icons.logo className="h-8 w-8 text-primary" />
+          <span className="font-bold text-lg sm:inline-block font-headline">Growth Meta</span>
         </Link>
         
-        <nav className="hidden md:flex items-center space-x-6 text-sm font-medium mx-auto">
+        <nav className="hidden md:flex items-center space-x-8 text-sm font-medium">
           {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className={cn(
-                'transition-colors hover:text-primary',
-                pathname === link.href ? 'text-primary font-semibold' : 'text-muted-foreground'
-              )}
-            >
-              {link.label}
-            </Link>
+            link.subLinks ? (
+                <DropdownMenu key={link.href}>
+                    <DropdownMenuTrigger asChild>
+                         <Link
+                            href={link.href}
+                            className={cn(
+                                'transition-colors hover:text-primary flex items-center gap-1',
+                                pathname.startsWith(link.href) ? 'text-primary font-semibold' : 'text-muted-foreground'
+                            )}
+                            >
+                            {link.label}
+                        </Link>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent>
+                        {link.subLinks.map(subLink => (
+                            <DropdownMenuItem key={subLink.href} asChild>
+                                <Link href={subLink.href}>{subLink.label}</Link>
+                            </DropdownMenuItem>
+                        ))}
+                    </DropdownMenuContent>
+                </DropdownMenu>
+            ) : (
+                <Link
+                key={link.href}
+                href={link.href}
+                className={cn(
+                    'transition-colors hover:text-primary',
+                    pathname === link.href ? 'text-primary font-semibold' : 'text-muted-foreground'
+                )}
+                >
+                {link.label}
+                </Link>
+            )
           ))}
         </nav>
 
-        <div className="flex flex-1 items-center justify-end space-x-2">
-          <Button asChild className="hidden md:flex bg-accent hover:bg-accent/90 text-accent-foreground">
-            <Link href="/contact">Get a Quote</Link>
-          </Button>
-          <Button asChild variant="ghost" size="icon">
-            <Link href="/admin/login">
-              <User className="h-5 w-5" />
-              <span className="sr-only">Admin Login</span>
-            </Link>
+        <div className="flex items-center justify-end space-x-2">
+          <Button asChild className="hidden md:flex">
+            <Link href="/contact">Get Started</Link>
           </Button>
           <Button
             variant="ghost"
@@ -83,8 +114,8 @@ export default function Header() {
                 {link.label}
               </Link>
             ))}
-            <Button asChild className="w-full bg-accent hover:bg-accent/90 text-accent-foreground mt-4">
-              <Link href="/contact" onClick={() => setIsMobileMenuOpen(false)}>Get a Quote</Link>
+            <Button asChild className="w-full bg-primary text-primary-foreground mt-4">
+              <Link href="/contact" onClick={() => setIsMobileMenuOpen(false)}>Get Started</Link>
             </Button>
           </nav>
         </div>

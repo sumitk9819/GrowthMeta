@@ -7,6 +7,7 @@ import {
   Card,
   CardContent,
   CardDescription,
+  CardFooter,
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
@@ -29,44 +30,55 @@ import {
 export default function Home() {
   return (
     <div className="flex flex-col min-h-[100dvh]">
-      <section className="w-full py-20 md:py-32 lg:py-40 bg-secondary">
+      <section className="w-full py-20 md:py-32 lg:py-40 bg-white">
         <div className="container px-4 md:px-6">
           <div className="grid gap-6 lg:grid-cols-2 lg:gap-16 items-center">
             <div className="flex flex-col justify-center space-y-6">
               <div className="space-y-4">
-                <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl font-headline text-primary">
-                  Crafting Digital Excellence
+                <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl font-headline text-gray-800">
+                  Drive Growth with <span className="text-primary">Data-Driven</span> Marketing
                 </h1>
                 <p className="max-w-[600px] text-muted-foreground md:text-xl">
-                  We build beautiful, functional, and user-centric digital experiences that drive results for your
-                  business.
+                   We help businesses scale their digital presence through strategic SEO, targeted PPC campaigns, engaging social media, and conversion-focused marketing strategies.
                 </p>
               </div>
               <div className="flex flex-col gap-2 min-[400px]:flex-row">
-                <Button asChild size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground">
+                <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground">
                   <Link href="/contact">
-                    Get in Touch
+                    Get Started Today
                     <ArrowRight className="ml-2 h-5 w-5" />
                   </Link>
                 </Button>
-                <Button asChild size="lg" variant="outline">
-                  <Link href="/portfolio">View Our Work</Link>
+                <Button asChild size="lg" variant="ghost" className="text-primary hover:bg-primary/10">
+                  <Link href="/services">View Services</Link>
                 </Button>
               </div>
             </div>
-            <Image
-              src="https://picsum.photos/600/600"
-              width="600"
-              height="600"
-              alt="Hero"
-              data-ai-hint="abstract digital art"
-              className="mx-auto aspect-square overflow-hidden rounded-xl object-cover sm:w-full"
-            />
+             <div className="flex justify-center items-center">
+              <div className="grid grid-cols-2 gap-8 text-center">
+                  <div className="space-y-2">
+                    <p className="text-4xl font-bold text-primary font-headline">300%</p>
+                    <p className="text-muted-foreground">ROI increase</p>
+                  </div>
+                   <div className="space-y-2">
+                    <p className="text-4xl font-bold text-primary font-headline">150+</p>
+                    <p className="text-muted-foreground">Happy Clients</p>
+                  </div>
+                   <div className="space-y-2">
+                    <p className="text-4xl font-bold text-accent font-headline">95%</p>
+                    <p className="text-muted-foreground">Client Retention</p>
+                  </div>
+                   <div className="space-y-2">
+                    <p className="text-4xl font-bold text-accent font-headline">24/7</p>
+                    <p className="text-muted-foreground">Support</p>
+                  </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="w-full py-12 md:py-24">
+      <section className="w-full py-12 md:py-24 bg-secondary">
         <div className="container px-4 md:px-6">
           <div className="flex justify-center items-center">
              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-8 items-center justify-items-center">
@@ -86,135 +98,91 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="services" className="w-full py-12 md:py-24 lg:py-32 bg-secondary">
+      <section id="services" className="w-full py-12 md:py-24 lg:py-32 bg-white">
         <div className="container px-4 md:px-6">
           <div className="flex flex-col items-center justify-center space-y-4 text-center">
             <div className="space-y-2">
-              <div className="inline-block rounded-lg bg-primary/10 px-3 py-1 text-sm text-primary font-semibold">Our Services</div>
-              <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">What We Do Best</h2>
+              <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Our Services</h2>
               <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                From initial concept to final launch, we provide a complete suite of services to bring your digital vision to life.
+                Comprehensive digital marketing solutions to drive growth and maximize your ROI.
               </p>
             </div>
           </div>
           <div className="mx-auto grid items-start gap-8 sm:max-w-4xl sm:grid-cols-2 md:gap-12 lg:max-w-5xl lg:grid-cols-3 mt-12">
             {services.map((service) => (
-              <Card key={service.title} className="hover:shadow-lg transition-shadow duration-300 border-2 hover:border-primary/50">
-                <CardHeader>
+              <Card key={service.title} className="shadow-md hover:shadow-xl transition-shadow duration-300 border-t-4 border-transparent hover:border-primary">
+                <CardHeader className="items-start">
                   <div className="mb-4 bg-primary/10 rounded-md w-12 h-12 flex items-center justify-center">
                     <service.icon className="w-6 h-6 text-primary" />
                   </div>
-                  <CardTitle className="font-headline">{service.title}</CardTitle>
+                  <CardTitle className="font-headline text-xl text-left">{service.title}</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-muted-foreground">{service.description}</p>
+                  <p className="text-muted-foreground text-left">{service.description}</p>
                 </CardContent>
+                 <CardFooter>
+                    <Link href="/services" className="font-semibold text-primary hover:underline">
+                        Learn More <ArrowRight className="inline-block ml-1 h-4 w-4" />
+                    </Link>
+                </CardFooter>
               </Card>
             ))}
           </div>
-          <div className="text-center mt-12">
-             <Button asChild size="lg" variant="default">
+           <div className="text-center mt-16">
+             <Button asChild size="lg" variant="outline">
                 <Link href="/services">
-                  Learn More About Our Services <ArrowRight className="ml-2 h-4 w-4" />
+                  View All Services
                 </Link>
             </Button>
           </div>
         </div>
       </section>
 
-      <section id="portfolio" className="w-full py-12 md:py-24 lg:py-32">
-        <div className="container px-4 md:px-6">
-          <div className="flex flex-col items-center justify-center space-y-4 text-center">
-            <div className="space-y-2">
-               <div className="inline-block rounded-lg bg-secondary px-3 py-1 text-sm font-semibold">Featured Work</div>
-              <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Our Recent Projects</h2>
-              <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                Check out some of our recent projects that showcase our commitment to quality and innovation.
-              </p>
-            </div>
-          </div>
-          <div className="mx-auto grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8 mt-12">
-            {featuredPortfolio.map((item) => (
-              <Link href={`/portfolio/${item.slug}`} key={item.id} className="group block">
-                <Card className="overflow-hidden h-full transform transition-all duration-300 hover:shadow-xl hover:-translate-y-2">
-                  <Image
-                    src={item.imageUrl}
-                    width={600}
-                    height={400}
-                    alt={item.title}
-                    data-ai-hint="website project screenshot"
-                    className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
-                  <CardHeader>
-                    <CardTitle className="font-headline group-hover:text-primary transition-colors">{item.title}</CardTitle>
-                    <CardDescription>{item.category}</CardDescription>
-                  </CardHeader>
-                </Card>
-              </Link>
-            ))}
-          </div>
-          <div className="text-center mt-12">
-            <Button asChild size="lg">
-              <Link href="/portfolio">
-                Explore All Projects <ArrowRight className="ml-2 h-4 w-4" />
-              </Link>
-            </Button>
-          </div>
-        </div>
-      </section>
-
-      <section id="why-us" className="w-full py-12 md:py-24 lg:py-32 bg-secondary">
+      <section id="why-us" className="w-full py-12 md:py-24 lg:py-32 bg-gray-900 text-white">
           <div className="container px-4 md:px-6">
               <div className="grid lg:grid-cols-2 gap-12 items-center">
                   <div>
-                      <div className="inline-block rounded-lg bg-primary/10 px-3 py-1 text-sm text-primary font-semibold mb-2">Why Choose Us</div>
-                      <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl font-headline mb-4">Your Partner in Digital Growth</h2>
-                      <p className="text-muted-foreground mb-6">We're more than just a digital agency; we're your strategic partner. We immerse ourselves in your brand to deliver solutions that are not only visually stunning but also drive tangible business results.</p>
+                      <div className="inline-block rounded-lg bg-primary/20 px-3 py-1 text-sm text-primary font-semibold mb-2">Why Growth Meta</div>
+                      <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl font-headline mb-4">Everything you need to grow your business</h2>
+                      <p className="text-gray-300 mb-6">We combine strategy, data, and technology to deliver marketing solutions that drive real, measurable results.</p>
                       <ul className="space-y-4">
                           <li className="flex items-start">
-                              <CheckCircle className="h-6 w-6 text-primary mr-3 mt-1 flex-shrink-0" />
+                              <CheckCircle className="h-6 w-6 text-accent mr-3 mt-1 flex-shrink-0" />
                               <div>
-                                  <h3 className="font-semibold">Results-Driven</h3>
-                                  <p className="text-muted-foreground">Our primary focus is on achieving your business goals.</p>
+                                  <h3 className="font-semibold">Data-Driven Approach</h3>
+                                  <p className="text-gray-400">Our strategy is backed by comprehensive data analysis and insights.</p>
                               </div>
                           </li>
                           <li className="flex items-start">
-                              <CheckCircle className="h-6 w-6 text-primary mr-3 mt-1 flex-shrink-0" />
+                              <CheckCircle className="h-6 w-6 text-accent mr-3 mt-1 flex-shrink-0" />
                               <div>
-                                  <h3 className="font-semibold">Collaborative Process</h3>
-                                  <p className="text-muted-foreground">We work with you, not just for you, every step of the way.</p>
+                                  <h3 className="font-semibold">Experienced Team</h3>
+                                  <p className="text-gray-400">Our team of experts brings years of industry knowledge and success.</p>
                               </div>
                           </li>
                            <li className="flex items-start">
-                              <CheckCircle className="h-6 w-6 text-primary mr-3 mt-1 flex-shrink-0" />
+                              <CheckCircle className="h-6 w-6 text-accent mr-3 mt-1 flex-shrink-0" />
                               <div>
-                                  <h3 className="font-semibold">Expert Team</h3>
-                                  <p className="text-muted-foreground">A dedicated team of designers, developers, and strategists.</p>
+                                  <h3 className="font-semibold">Proven Results</h3>
+                                  <p className="text-gray-400">We have a proven track record of helping clients achieve their digital goals.</p>
                               </div>
                           </li>
                       </ul>
-                       <div className="mt-8">
-                         <Button asChild size="lg">
-                            <Link href="/why-us">
-                                Discover the Difference <ArrowRight className="ml-2 h-4 w-4" />
+                  </div>
+                  <div className="bg-primary/10 p-8 rounded-lg">
+                      <h3 className="text-2xl font-bold font-headline mb-4 text-white">Ready to get started?</h3>
+                      <p className="text-gray-300 mb-6">Let's discuss how we can help you achieve your growth objectives. Get in touch for a free consultation.</p>
+                       <Button asChild size="lg" className="bg-white text-primary hover:bg-gray-200">
+                            <Link href="/contact">
+                                Schedule a Free Call <ArrowRight className="ml-2 h-4 w-4" />
                             </Link>
                         </Button>
-                      </div>
-                  </div>
-                  <div>
-                      <Image 
-                        src="https://picsum.photos/600/500" 
-                        width={600} 
-                        height={500}
-                        data-ai-hint="team collaboration office"
-                        alt="Team Collaboration" 
-                        className="rounded-lg shadow-xl" />
                   </div>
               </div>
           </div>
       </section>
 
-      <section id="testimonials" className="w-full py-12 md:py-24 lg:py-32">
+      <section id="testimonials" className="w-full py-12 md:py-24 lg:py-32 bg-white">
         <div className="container px-4 md:px-6">
           <h2 className="text-3xl font-bold tracking-tighter text-center sm:text-5xl font-headline mb-12">
             What Our Clients Say
@@ -230,14 +198,14 @@ export default function Home() {
               {testimonials.map((testimonial, index) => (
                 <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/2">
                   <div className="p-1 h-full">
-                    <Card className="h-full flex flex-col justify-between">
+                    <Card className="h-full flex flex-col justify-between bg-secondary border-0">
                         <CardContent className="pt-6 space-y-4">
                           <div className="flex gap-0.5">
                             {[...Array(5)].map((_, i) => (
-                              <Star key={i} className="w-5 h-5 fill-accent stroke-accent" />
+                              <Star key={i} className="w-5 h-5 fill-yellow-400 stroke-yellow-400" />
                             ))}
                           </div>
-                          <blockquote className="text-muted-foreground italic text-lg">
+                          <blockquote className="text-muted-foreground text-lg">
                             &ldquo;{testimonial.quote}&rdquo;
                           </blockquote>
                         </CardContent>
@@ -256,13 +224,60 @@ export default function Home() {
                 </CarouselItem>
               ))}
             </CarouselContent>
-            <CarouselPrevious />
-            <CarouselNext />
+            <CarouselPrevious className="-left-4 md:-left-12" />
+            <CarouselNext className="-right-4 md:-right-12" />
           </Carousel>
         </div>
       </section>
 
-      <section id="faq" className="w-full py-12 md:py-24 lg:py-32 bg-secondary">
+      <section id="portfolio" className="w-full py-12 md:py-24 lg:py-32 bg-secondary">
+        <div className="container px-4 md:px-6">
+          <div className="flex flex-col items-center justify-center space-y-4 text-center">
+            <div className="space-y-2">
+              <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Latest Insights</h2>
+              <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
+                Stay up to date with the latest digital marketing trends, strategies, and success stories from our team.
+              </p>
+            </div>
+          </div>
+          <div className="mx-auto grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8 mt-12">
+            {featuredPortfolio.map((item) => (
+              <Link href={`/portfolio/${item.slug}`} key={item.id} className="group block">
+                <Card className="overflow-hidden h-full transform transition-all duration-300 hover:shadow-xl hover:-translate-y-2">
+                  <Image
+                    src={item.imageUrl}
+                    width={600}
+                    height={400}
+                    alt={item.title}
+                    data-ai-hint="website project screenshot"
+                    className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
+                  <CardHeader>
+                    <CardDescription>{item.category}</CardDescription>
+                    <CardTitle className="font-headline group-hover:text-primary transition-colors">{item.title}</CardTitle>
+                  </CardHeader>
+                   <CardContent>
+                     <p className="text-muted-foreground text-sm line-clamp-3">{item.description}</p>
+                   </CardContent>
+                   <CardFooter>
+                       <span className="text-primary font-semibold">Read More <ArrowRight className="inline-block w-4 h-4 ml-1"/></span>
+                   </CardFooter>
+                </Card>
+              </Link>
+            ))}
+          </div>
+          <div className="text-center mt-12">
+            <Button asChild size="lg" variant="outline">
+              <Link href="/portfolio">
+                View All Articles
+              </Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+
+      <section id="faq" className="w-full py-12 md:py-24 lg:py-32 bg-white">
         <div className="container px-4 md:px-6">
           <div className="text-center space-y-4 mb-12">
             <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Frequently Asked Questions</h2>
@@ -285,13 +300,13 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="w-full py-12 md:py-24 lg:py-32">
+      <section className="w-full py-12 md:py-24 lg:py-32 bg-primary">
         <div className="container text-center">
-            <h2 className="text-3xl md:text-4xl font-bold font-headline mb-4 text-primary">Ready to Start a Project?</h2>
-            <p className="max-w-2xl mx-auto text-muted-foreground md:text-xl mb-8">
+            <h2 className="text-3xl md:text-4xl font-bold font-headline mb-4 text-white">Ready to Start a Project?</h2>
+            <p className="max-w-2xl mx-auto text-primary-foreground/90 md:text-xl mb-8">
                 Let's build something amazing together. Reach out to us and we'll get back to you as soon as possible.
             </p>
-            <Button asChild size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground">
+            <Button asChild size="lg" className="bg-white text-primary hover:bg-gray-200">
                 <Link href="/contact">
                     Contact Us Now <ArrowRight className="ml-2 h-5 w-5" />
                 </Link>
