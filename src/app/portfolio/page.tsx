@@ -7,6 +7,7 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
+  CardFooter,
 } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { portfolioItems } from '@/lib/data';
@@ -75,3 +76,5 @@ export default function PortfolioPage() {
     </div>
   );
 }
+
+    

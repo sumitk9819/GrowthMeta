@@ -98,7 +98,7 @@ export default function Home() {
               </p>
             </div>
           </div>
-          <div className="mx-auto grid items-start gap-8 sm:max-w-4xl sm:grid-cols-2 md:gap-12 lg:max-w-5xl lg:grid-cols-3 mt-12">
+          <div className="mx-auto grid items-stretch gap-8 sm:max-w-4xl sm:grid-cols-2 md:gap-12 lg:max-w-5xl lg:grid-cols-3 mt-12">
             {services.map((service) => (
               <Card key={service.title} className="flex flex-col shadow-md hover:shadow-xl transition-shadow duration-300 border-t-4 border-transparent hover:border-primary">
                 <CardHeader className="items-start">
@@ -110,7 +110,7 @@ export default function Home() {
                 <CardContent className="flex-grow">
                   <p className="text-muted-foreground text-left">{service.description}</p>
                 </CardContent>
-                 <CardFooter className="mt-auto">
+                 <CardFooter>
                     <Link href="/services" className="font-semibold text-primary hover:underline">
                         Learn More <ArrowRight className="inline-block ml-1 h-4 w-4" />
                     </Link>
@@ -233,7 +233,7 @@ export default function Home() {
           <div className="mx-auto grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8 mt-12">
             {featuredPortfolio.map((item) => (
               <Link href={`/portfolio/${item.slug}`} key={item.id} className="group block">
-                <Card className="overflow-hidden h-full transform transition-all duration-300 hover:shadow-xl hover:-translate-y-2">
+                <Card className="overflow-hidden h-full transform transition-all duration-300 hover:shadow-xl hover:-translate-y-2 flex flex-col">
                   <Image
                     src={item.imageUrl}
                     width={600}
@@ -246,7 +246,7 @@ export default function Home() {
                     <CardDescription>{item.category}</CardDescription>
                     <CardTitle className="font-headline group-hover:text-primary transition-colors">{item.title}</CardTitle>
                   </CardHeader>
-                   <CardContent>
+                   <CardContent className="flex-grow">
                      <p className="text-muted-foreground text-sm line-clamp-3">{item.description}</p>
                    </CardContent>
                    <CardFooter>
@@ -306,3 +306,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
