@@ -145,7 +145,7 @@ export default function RedirectsPage() {
         <CardHeader>
           <CardTitle>Manage Redirects</CardTitle>
           <CardDescription>
-            Here you can add, edit, and delete URL redirects.
+            Here you can add, edit, and delete URL redirects. Vercel rewrites are configured in `vercel.json`.
           </CardDescription>
         </CardHeader>
         <CardContent>
