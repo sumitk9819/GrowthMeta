@@ -35,6 +35,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -48,7 +49,11 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   ];
 
   const isActive = (href: string) => {
-    return pathname === href;
+    // Check for exact match or if the pathname starts with the href, as long as it's not just '/'
+    if (href === '/admin/dashboard') {
+      return pathname === href;
+    }
+    return pathname.startsWith(href);
   };
 
   return (
@@ -60,10 +65,37 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               <Package2 className="h-6 w-6 text-primary" />
               <span className="">Growth Meta</span>
             </Link>
-            <Button variant="outline" size="icon" className="ml-auto h-8 w-8">
-              <Bell className="h-4 w-4" />
-              <span className="sr-only">Toggle notifications</span>
-            </Button>
+             <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="outline" size="icon" className="ml-auto h-8 w-8">
+                  <Bell className="h-4 w-4" />
+                  <span className="sr-only">Toggle notifications</span>
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuLabel>Notifications</DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem className="flex items-start gap-3">
+                    <Avatar className="h-8 w-8">
+                        <AvatarImage src="https://i.pravatar.cc/150?u=a042581f4e29026704d" />
+                        <AvatarFallback>LI</AvatarFallback>
+                    </Avatar>
+                    <div>
+                        <p className="text-sm font-medium">New Inquiry</p>
+                        <p className="text-xs text-muted-foreground">From: Liam Johnson</p>
+                    </div>
+                </DropdownMenuItem>
+                 <DropdownMenuItem className="flex items-start gap-3">
+                    <div className="w-8 h-8 rounded-full bg-accent flex items-center justify-center">
+                        <Star className="h-4 w-4 text-white" />
+                    </div>
+                    <div>
+                        <p className="text-sm font-medium">New Follower</p>
+                        <p className="text-xs text-muted-foreground">Someone followed your page.</p>
+                    </div>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
           </div>
           <div className="flex-1">
             <nav className="grid items-start px-2 text-sm font-medium lg:px-4">

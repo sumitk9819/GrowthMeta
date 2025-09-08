@@ -33,6 +33,8 @@ interface TiptapEditorProps {
 
 const TiptapEditor = ({ value, onChange, placeholder }: TiptapEditorProps) => {
   const [isMediaLibraryOpen, setIsMediaLibraryOpen] = useState(false);
+  const [linkUrl, setLinkUrl] = useState('');
+  const [isLinkPopoverOpen, setIsLinkPopoverOpen] = useState(false);
 
   const editor = useEditor({
     extensions: [
@@ -44,7 +46,9 @@ const TiptapEditor = ({ value, onChange, placeholder }: TiptapEditorProps) => {
         openOnClick: false,
         autolink: true,
       }),
-      Image,
+      Image.configure({
+        allowBase64: true,
+      }),
     ],
     content: value,
     onBlur: ({ editor }) => {
@@ -58,26 +62,32 @@ const TiptapEditor = ({ value, onChange, placeholder }: TiptapEditorProps) => {
     },
   });
 
+  const handleLinkPopoverOpen = useCallback(() => {
+    if (editor) {
+      setLinkUrl(editor.getAttributes('link').href || '');
+      setIsLinkPopoverOpen(true);
+    }
+  }, [editor]);
+  
   const setLink = useCallback(() => {
     if (!editor) return;
-    const previousUrl = editor.getAttributes('link').href;
-    const url = window.prompt('URL', previousUrl);
 
-    if (url === null) {
-      return;
-    }
-
-    if (url === '') {
+    if (linkUrl === '') {
       editor.chain().focus().extendMarkRange('link').unsetLink().run();
+      setIsLinkPopoverOpen(false);
+      setLinkUrl('');
       return;
     }
 
-    editor.chain().focus().extendMarkRange('link').setLink({ href: url }).run();
-  }, [editor]);
+    editor.chain().focus().extendMarkRange('link').setLink({ href: linkUrl }).run();
+    setIsLinkPopoverOpen(false);
+    setLinkUrl('');
+  }, [editor, linkUrl]);
 
-  const addImage = useCallback((url: string) => {
+
+  const addImage = useCallback((url: string, alt: string) => {
     if (url && editor) {
-      editor.chain().focus().setImage({ src: url }).run()
+      editor.chain().focus().setImage({ src: url, alt: alt }).run()
     }
   }, [editor]);
 
@@ -156,14 +166,36 @@ const TiptapEditor = ({ value, onChange, placeholder }: TiptapEditorProps) => {
           <Quote className="h-4 w-4" />
         </Button>
          <Separator orientation="vertical" className="h-8 mx-1" />
-         <Button
-           type="button"
-          variant={editor.isActive('link') ? 'secondary' : 'ghost'}
-          size="icon"
-          onClick={setLink}
-        >
-          <LinkIcon className="h-4 w-4" />
-        </Button>
+         <Popover open={isLinkPopoverOpen} onOpenChange={setIsLinkPopoverOpen}>
+            <PopoverTrigger asChild>
+                <Button
+                    type="button"
+                    variant={editor.isActive('link') ? 'secondary' : 'ghost'}
+                    size="icon"
+                    onClick={handleLinkPopoverOpen}
+                >
+                    <LinkIcon className="h-4 w-4" />
+                </Button>
+            </PopoverTrigger>
+            <PopoverContent className="w-80">
+                <div className="grid gap-4">
+                    <div className="space-y-2">
+                        <h4 className="font-medium leading-none">Set Link</h4>
+                        <p className="text-sm text-muted-foreground">
+                            Enter the URL for the link.
+                        </p>
+                    </div>
+                    <div className="grid gap-2">
+                        <Input
+                            value={linkUrl}
+                            onChange={(e) => setLinkUrl(e.target.value)}
+                            placeholder="https://example.com"
+                        />
+                        <Button onClick={setLink}>Set Link</Button>
+                    </div>
+                </div>
+            </PopoverContent>
+         </Popover>
          <Button
            type="button"
           variant='ghost'
