@@ -20,7 +20,6 @@ import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import type { BlogPost } from '@/lib/types';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import Image from 'next/image';
 import { Switch } from './ui/switch';
 
@@ -32,8 +31,9 @@ const formSchema = z.object({
   status: z.enum(['draft', 'published']),
   imageUrl: z.string().url({ message: 'Please enter a valid image URL.' }),
   imageAlt: z.string().min(10, { message: 'Image alt text is required (min 10 characters).' }),
-  seoTitle: z.string().max(60, { message: 'SEO Title should be 60 characters or less.' }).optional(),
-  metaDescription: z.string().max(160, { message: 'Meta Description should be 160 characters or less.' }).optional(),
+  seoTitle: z.string().max(60, { message: 'SEO Title should be 60 characters or less.' }).optional().or(z.literal('')),
+  metaDescription: z.string().max(160, { message: 'Meta Description should be 160 characters or less.' }).optional().or(z.literal('')),
+  canonicalUrl: z.string().url({ message: 'Please enter a valid canonical URL.' }).optional().or(z.literal('')),
   schemaMarkup: z.string().optional(),
 });
 
@@ -59,6 +59,7 @@ export default function BlogForm({ initialData }: BlogFormProps) {
       imageAlt: initialData?.imageAlt ?? '',
       seoTitle: initialData?.seoTitle ?? '',
       metaDescription: initialData?.metaDescription ?? '',
+      canonicalUrl: initialData?.canonicalUrl ?? '',
       schemaMarkup: initialData?.schemaMarkup ?? '',
     },
   });
@@ -122,7 +123,7 @@ export default function BlogForm({ initialData }: BlogFormProps) {
                         <FormItem>
                             <FormLabel>SEO Title</FormLabel>
                             <FormControl><Input placeholder="A catchy title for search results" {...field} /></FormControl>
-                            <FormDescription>{field.value.length} / 60 characters</FormDescription>
+                            <FormDescription>{field.value?.length || 0} / 60 characters</FormDescription>
                             <FormMessage />
                         </FormItem>
                         )}
@@ -134,7 +135,19 @@ export default function BlogForm({ initialData }: BlogFormProps) {
                         <FormItem>
                             <FormLabel>Meta Description</FormLabel>
                             <FormControl><Textarea placeholder="A concise summary for search snippets" {...field} /></FormControl>
-                             <FormDescription>{field.value.length} / 160 characters</FormDescription>
+                             <FormDescription>{field.value?.length || 0} / 160 characters</FormDescription>
+                            <FormMessage />
+                        </FormItem>
+                        )}
+                    />
+                    <FormField
+                        control={form.control}
+                        name="canonicalUrl"
+                        render={({ field }) => (
+                        <FormItem>
+                            <FormLabel>Canonical URL</FormLabel>
+                            <FormControl><Input placeholder="https://example.com/original-post-url" {...field} /></FormControl>
+                            <FormDescription>Optional: The original source URL for this content.</FormDescription>
                             <FormMessage />
                         </FormItem>
                         )}

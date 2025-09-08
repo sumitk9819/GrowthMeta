@@ -29,8 +29,8 @@ export interface BlogPost {
   status: 'draft' | 'published';
   imageUrl: string;
   imageAlt: string;
-  seoTitle: string;
-  metaDescription: string;
+  seoTitle?: string;
+  metaDescription?: string;
   canonicalUrl?: string;
   schemaMarkup?: string; // JSON-LD
 }
