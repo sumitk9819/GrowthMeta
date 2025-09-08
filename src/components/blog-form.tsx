@@ -4,7 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { useRouter } from 'next/navigation';
-import React, { useRef, useState } from 'react';
+import React from 'react';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -23,12 +23,13 @@ import type { BlogPost } from '@/lib/types';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import Image from 'next/image';
 import { Switch } from './ui/switch';
+import QuillEditor from './quill-editor';
 
 const formSchema = z.object({
   title: z.string().min(2, { message: 'Title must be at least 2 characters.' }),
   slug: z.string().min(2, { message: 'URL slug is required.' }),
   author: z.string().min(2, { message: 'Author name is required.' }),
-  content: z.string().min(50, { message: 'Post content must be at least 50 characters.' }),
+  content: z.string().min(10, { message: 'Post content must be at least 10 characters.' }),
   status: z.enum(['draft', 'published']),
   imageUrl: z.string().url({ message: 'Please enter a valid image URL.' }),
   imageAlt: z.string().min(10, { message: 'Image alt text is required (min 10 characters).' }),
@@ -105,11 +106,7 @@ export default function BlogForm({ initialData }: BlogFormProps) {
                         <FormItem>
                             <FormLabel>Content</FormLabel>
                              <FormControl>
-                                <Textarea
-                                    placeholder="Write your post here..."
-                                    rows={15}
-                                    {...field}
-                                />
+                                <QuillEditor {...field} />
                             </FormControl>
                             <FormMessage />
                         </FormItem>

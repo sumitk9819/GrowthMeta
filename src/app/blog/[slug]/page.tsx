@@ -64,9 +64,10 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
             className="w-full rounded-lg shadow-lg object-cover aspect-video"
           />
 
-          <div className="prose prose-lg dark:prose-invert max-w-none">
-             <p>{post.content}</p>
-          </div>
+          <div 
+            className="prose prose-lg dark:prose-invert max-w-none"
+            dangerouslySetInnerHTML={{ __html: post.content }} 
+          />
 
           <Separator />
           
