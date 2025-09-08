@@ -23,6 +23,7 @@ import type { BlogPost } from '@/lib/types';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import Image from 'next/image';
 import { Switch } from './ui/switch';
+import TiptapEditor from './tiptap-editor';
 
 const formSchema = z.object({
   title: z.string().min(2, { message: 'Title must be at least 2 characters.' }),
@@ -99,17 +100,21 @@ export default function BlogForm({ initialData }: BlogFormProps) {
                         )}
                     />
                     <FormField
-                        control={form.control}
-                        name="content"
-                        render={({ field }) => (
+                      control={form.control}
+                      name="content"
+                      render={({ field }) => (
                         <FormItem>
-                            <FormLabel>Content</FormLabel>
-                             <FormControl>
-                                <Textarea placeholder="Write your blog post here..." rows={15} {...field} />
-                            </FormControl>
-                            <FormMessage />
+                          <FormLabel>Content</FormLabel>
+                          <FormControl>
+                            <TiptapEditor
+                              value={field.value}
+                              onChange={field.onChange}
+                              placeholder="Write your blog post here..."
+                            />
+                          </FormControl>
+                          <FormMessage />
                         </FormItem>
-                        )}
+                      )}
                     />
                 </CardContent>
             </Card>
