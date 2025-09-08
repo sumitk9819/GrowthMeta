@@ -166,6 +166,8 @@ export default function PortfolioForm({ initialData }: PortfolioFormProps) {
                                 <SelectItem value="Web Development">Web Development</SelectItem>
                                 <SelectItem value="Branding">Branding</SelectItem>
                                 <SelectItem value="Marketing">Marketing</SelectItem>
+                                <SelectItem value="AI Integration">AI Integration</SelectItem>
+                                <SelectItem value="Analytics & SEO">Analytics & SEO</SelectItem>
                             </SelectContent>
                             </Select>
                             <FormMessage />
