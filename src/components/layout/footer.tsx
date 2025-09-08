@@ -60,7 +60,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="mt-8 border-t border-gray-800 pt-6 text-center text-sm text-gray-500">
-          <p>&copy; {new Date().getFullYear()} Growth Meta. All Rights Reserved.</p>
+          <p>&copy; {new Date().getFullYear()} Growth Meta. All Rights Reserved. | <Link href="/admin/login" className="hover:text-white">Admin Login</Link></p>
         </div>
       </div>
     </footer>
