@@ -4,6 +4,9 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { useRouter } from 'next/navigation';
+import React, { useRef } from 'react';
+import { Bold, Italic, Heading2, Heading3, Link, List, Image as ImageIcon } from 'lucide-react';
+
 
 import { Button } from '@/components/ui/button';
 import {
@@ -22,6 +25,7 @@ import type { BlogPost } from '@/lib/types';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import Image from 'next/image';
 import { Switch } from './ui/switch';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from './ui/tooltip';
 
 const formSchema = z.object({
   title: z.string().min(2, { message: 'Title must be at least 2 characters.' }),
@@ -43,9 +47,77 @@ interface BlogFormProps {
   initialData?: BlogPost;
 }
 
+const MarkdownToolbar = ({ textareaRef, onValueChange }: { textareaRef: React.RefObject<HTMLTextAreaElement>, onValueChange: (value: string) => void }) => {
+    const insertText = (syntax: { prefix: string; suffix?: string, defaultText?: string }) => {
+        const textarea = textareaRef.current;
+        if (!textarea) return;
+
+        const start = textarea.selectionStart;
+        const end = textarea.selectionEnd;
+        const selectedText = textarea.value.substring(start, end);
+        const textToInsert = syntax.defaultText || selectedText;
+        const newText = `${syntax.prefix}${textToInsert}${syntax.suffix || ''}`;
+        
+        const updatedValue = textarea.value.substring(0, start) + newText + textarea.value.substring(end);
+        onValueChange(updatedValue);
+
+        textarea.focus();
+        setTimeout(() => {
+             const newCursorPos = start + syntax.prefix.length;
+            textarea.setSelectionRange(newCursorPos, newCursorPos + textToInsert.length);
+        }, 0);
+    };
+
+    const handleLinkInsert = () => {
+        const url = prompt("Enter the URL:");
+        if (url) {
+            insertText({ prefix: `[`, suffix: `](${url})`, defaultText: 'link text' });
+        }
+    };
+
+    const handleImageInsert = () => {
+         const imageUrl = prompt("Enter the image URL:");
+         const altText = prompt("Enter the alt text:");
+        if (imageUrl) {
+            insertText({ prefix: `![${altText || ''}](${imageUrl})`, suffix: '' });
+        }
+    }
+
+    const toolbarButtons = [
+        { icon: Heading2, tooltip: 'H2', onClick: () => insertText({ prefix: '## ', defaultText: 'Heading 2' }) },
+        { icon: Heading3, tooltip: 'H3', onClick: () => insertText({ prefix: '### ', defaultText: 'Heading 3' }) },
+        { icon: Bold, tooltip: 'Bold', onClick: () => insertText({ prefix: '**', suffix: '**', defaultText: 'bold text' }) },
+        { icon: Italic, tooltip: 'Italic', onClick: () => insertText({ prefix: '*', suffix: '*', defaultText: 'italic text' }) },
+        { icon: List, tooltip: 'Bulleted List', onClick: () => insertText({ prefix: '\n- ', defaultText: 'List item' }) },
+        { icon: Link, tooltip: 'Insert Link', onClick: handleLinkInsert },
+        { icon: ImageIcon, tooltip: 'Insert Image', onClick: handleImageInsert },
+    ]
+
+    return (
+        <TooltipProvider>
+            <div className="flex items-center gap-1 border-b mb-2 pb-2">
+                {toolbarButtons.map(({ icon: Icon, tooltip, onClick }) => (
+                     <Tooltip key={tooltip}>
+                        <TooltipTrigger asChild>
+                             <Button type="button" variant="outline" size="icon" className="h-8 w-8" onClick={onClick}>
+                                <Icon className="h-4 w-4" />
+                            </Button>
+                        </TooltipTrigger>
+                        <TooltipContent>
+                            <p>{tooltip}</p>
+                        </TooltipContent>
+                    </Tooltip>
+                ))}
+            </div>
+        </TooltipProvider>
+    );
+};
+
 export default function BlogForm({ initialData }: BlogFormProps) {
   const { toast } = useToast();
   const router = useRouter();
+  const contentRef = useRef<HTMLTextAreaElement>(null);
+
 
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
@@ -83,7 +155,7 @@ export default function BlogForm({ initialData }: BlogFormProps) {
             <Card>
                 <CardHeader>
                     <CardTitle>Post Content</CardTitle>
-                    <CardDescription>Fill in the details for your blog post. Content should be in Markdown format.</CardDescription>
+                    <CardDescription>Fill in the details for your blog post. Use the toolbar for easy formatting.</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-6">
                     <FormField
@@ -103,8 +175,18 @@ export default function BlogForm({ initialData }: BlogFormProps) {
                         render={({ field }) => (
                         <FormItem>
                             <FormLabel>Content (Markdown)</FormLabel>
-                            <FormControl><Textarea placeholder="Write your post here... Use Markdown for formatting." rows={15} {...field} /></FormControl>
-                             <FormDescription>Supports headings, lists, bold, italics, and links.</FormDescription>
+                             <FormControl>
+                                <div>
+                                    <MarkdownToolbar textareaRef={contentRef} onValueChange={field.onChange} />
+                                    <Textarea
+                                        placeholder="Write your post here... Use Markdown for formatting."
+                                        rows={15}
+                                        {...field}
+                                        ref={contentRef}
+                                    />
+                                </div>
+                            </FormControl>
+                             <FormDescription>Supports headings, lists, bold, italics, images, and links.</FormDescription>
                             <FormMessage />
                         </FormItem>
                         )}
@@ -268,3 +350,5 @@ export default function BlogForm({ initialData }: BlogFormProps) {
     </Form>
   );
 }
+
+    
