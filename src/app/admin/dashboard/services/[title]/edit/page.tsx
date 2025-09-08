@@ -14,6 +14,9 @@ export default async function EditServicePage({ params }: { params: { title: str
   if (!service) {
     notFound();
   }
+  
+  // We can't pass the icon component from a server component to a client component
+  const { icon, ...editableServiceData } = service;
 
   return (
     <div>
@@ -28,7 +31,7 @@ export default async function EditServicePage({ params }: { params: { title: str
           Edit: {service.title}
         </h1>
       </div>
-      <ServiceForm initialData={service} />
+      <ServiceForm initialData={editableServiceData} />
     </div>
   );
 }

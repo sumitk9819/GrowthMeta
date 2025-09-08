@@ -32,7 +32,7 @@ const formSchema = z.object({
 type FormData = z.infer<typeof formSchema>;
 
 interface ServiceFormProps {
-  initialData: Service; // Service is not optional as we are only editing
+  initialData: Omit<Service, 'icon'>; // Service is not optional as we are only editing
 }
 
 export default function ServiceForm({ initialData }: ServiceFormProps) {
