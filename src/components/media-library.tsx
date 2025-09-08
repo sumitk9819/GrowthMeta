@@ -1,6 +1,7 @@
+
 'use client';
 
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import Image from 'next/image';
 import { Button } from './ui/button';
 import {
@@ -11,23 +12,12 @@ import {
   DialogFooter,
   DialogClose,
 } from './ui/dialog';
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-} from '@/components/ui/alert-dialog'
 import { portfolioItems, blogPosts } from '@/lib/data';
 import { cn } from '@/lib/utils';
 import { ScrollArea } from './ui/scroll-area';
 import { Input } from './ui/input';
 import { Label } from './ui/label';
-import { PlusCircle } from 'lucide-react';
+import { PlusCircle, Upload } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 
@@ -54,6 +44,7 @@ export function MediaLibraryDialog({ open, onOpenChange, onImageSelect }: MediaL
   const [selectedImage, setSelectedImage] = useState<MediaItem | null>(null);
   const [newImageUrl, setNewImageUrl] = useState('');
   const { toast } = useToast();
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleImageSelect = () => {
     if (selectedImage) {
@@ -69,7 +60,6 @@ export function MediaLibraryDialog({ open, onOpenChange, onImageSelect }: MediaL
 
   const handleAddByUrl = () => {
     if (!newImageUrl) return;
-    // Basic URL validation
     try {
       new URL(newImageUrl);
       const newImage = { url: newImageUrl, alt: 'A newly added image' };
@@ -88,6 +78,32 @@ export function MediaLibraryDialog({ open, onOpenChange, onImageSelect }: MediaL
     }
   };
 
+  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    if (!file.type.startsWith('image/')) {
+        toast({
+            title: 'Invalid File Type',
+            description: 'Please select an image file.',
+            variant: 'destructive',
+        });
+        return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = (e) => {
+        const result = e.target?.result as string;
+        const newImage: MediaItem = { url: result, alt: file.name };
+        setAllImages([newImage, ...allImages]);
+        toast({
+            title: 'Image Uploaded',
+            description: `${file.name} has been added to the library.`,
+        });
+    };
+    reader.readAsDataURL(file);
+  };
+
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -98,18 +114,28 @@ export function MediaLibraryDialog({ open, onOpenChange, onImageSelect }: MediaL
         <div className="grid grid-cols-[2fr_1fr] gap-8">
             <div className="flex flex-col gap-4">
                 <div className="flex gap-2">
+                    <Button variant="outline" onClick={() => fileInputRef.current?.click()}>
+                        <Upload className="mr-2 h-4 w-4" /> Upload from Desktop
+                    </Button>
+                     <Input 
+                        ref={fileInputRef}
+                        type="file" 
+                        className="hidden"
+                        accept="image/*" 
+                        onChange={handleFileChange}
+                    />
                     <Input 
-                        placeholder="https://example.com/image.png" 
+                        placeholder="Or add by URL..." 
                         value={newImageUrl} 
                         onChange={(e) => setNewImageUrl(e.target.value)}
                     />
-                    <Button onClick={handleAddByUrl}><PlusCircle className="mr-2 h-4 w-4" /> Add by URL</Button>
+                    <Button onClick={handleAddByUrl}><PlusCircle className="mr-2 h-4 w-4" /> Add</Button>
                 </div>
                 <ScrollArea className="h-[55vh] border rounded-md">
                     <div className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-4 gap-4 p-4">
-                    {allImages.map((image) => (
+                    {allImages.map((image, index) => (
                         <div
-                        key={image.url}
+                        key={`${image.url}-${index}`}
                         className={cn(
                             'relative aspect-square cursor-pointer rounded-md overflow-hidden ring-offset-background focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2',
                             selectedImage?.url === image.url && 'ring-2 ring-primary ring-offset-2'
@@ -147,8 +173,8 @@ export function MediaLibraryDialog({ open, onOpenChange, onImageSelect }: MediaL
                         </div>
                     </div>
                 ) : (
-                    <div className='flex items-center justify-center h-full text-muted-foreground bg-secondary rounded-md'>
-                        <p>Select an image to see details.</p>
+                    <div className='flex items-center justify-center h-full text-muted-foreground bg-secondary rounded-md p-4 text-center'>
+                        <p>Select an image to see details or upload a new one.</p>
                     </div>
                 )}
             </div>
@@ -181,6 +207,7 @@ export function MediaLibrary() {
   const [newImageUrl, setNewImageUrl] = useState('');
   const [searchTerm, setSearchTerm] = useState('');
   const { toast } = useToast();
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleAddByUrl = () => {
     if (!newImageUrl) return;
@@ -200,6 +227,32 @@ export function MediaLibrary() {
         variant: 'destructive',
       });
     }
+  };
+
+  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    if (!file.type.startsWith('image/')) {
+        toast({
+            title: 'Invalid File Type',
+            description: 'Please select an image file.',
+            variant: 'destructive',
+        });
+        return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = (e) => {
+        const result = e.target?.result as string;
+        const newImage: MediaItem = { url: result, alt: file.name };
+        setAllImages([newImage, ...allImages]);
+        toast({
+            title: 'Image Uploaded',
+            description: `${file.name} has been added to the library. Note: This is a local preview and is not saved on a server.`,
+        });
+    };
+    reader.readAsDataURL(file);
   };
 
   const filteredImages = allImages.filter(image => 
@@ -225,29 +278,39 @@ export function MediaLibrary() {
         </div>
         <Card>
             <CardHeader>
-                <div className="flex items-center justify-between">
+                <div className="flex flex-col md:flex-row items-center justify-between gap-4">
                     <Input 
                         placeholder="Search by alt text or URL..."
                         className="max-w-sm"
                         value={searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)}
                     />
-                     <div className="flex gap-2">
+                     <div className="flex gap-2 w-full md:w-auto">
+                        <Button variant="outline" className="w-full" onClick={() => fileInputRef.current?.click()}>
+                           <Upload className="mr-2 h-4 w-4" /> Upload
+                        </Button>
                         <Input 
-                            placeholder="https://example.com/image.png" 
+                            ref={fileInputRef}
+                            type="file" 
+                            className="hidden"
+                            accept="image/*" 
+                            onChange={handleFileChange}
+                        />
+                        <Input 
+                            placeholder="Or add by URL..." 
                             value={newImageUrl} 
                             onChange={(e) => setNewImageUrl(e.target.value)}
-                            className="w-auto"
+                            className="w-full"
                         />
-                        <Button onClick={handleAddByUrl}><PlusCircle className="mr-2 h-4 w-4" /> Add by URL</Button>
+                        <Button onClick={handleAddByUrl}><PlusCircle className="mr-2 h-4 w-4" /> Add</Button>
                     </div>
                 </div>
             </CardHeader>
             <CardContent>
                 <ScrollArea className="h-[65vh]">
                     <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 p-4">
-                        {filteredImages.map((image) => (
-                            <div key={image.url} className="group relative aspect-square rounded-md overflow-hidden border">
+                        {filteredImages.map((image, index) => (
+                            <div key={`${image.url}-${index}`} className="group relative aspect-square rounded-md overflow-hidden border">
                                 <Image
                                     src={image.url}
                                     alt={image.alt}
@@ -257,10 +320,17 @@ export function MediaLibrary() {
                                 />
                                 <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-2">
                                     <p className="text-white text-xs font-semibold truncate" title={image.alt}>{image.alt}</p>
-                                    <Button size="sm" variant="secondary" className="h-7 mt-1 w-full" onClick={() => handleCopyUrl(image.url)}>Copy URL</Button>
+                                    <div className="flex gap-1 mt-1">
+                                      <Button size="sm" variant="secondary" className="h-7 w-full" onClick={() => handleCopyUrl(image.url)}>Copy URL</Button>
+                                    </div>
                                 </div>
                             </div>
                         ))}
+                         {filteredImages.length === 0 && (
+                            <div className="col-span-full text-center text-muted-foreground py-10">
+                                No images found. Try a different search or upload a new image.
+                            </div>
+                        )}
                     </div>
                 </ScrollArea>
             </CardContent>
@@ -268,3 +338,4 @@ export function MediaLibrary() {
     </div>
   );
 }
+    
