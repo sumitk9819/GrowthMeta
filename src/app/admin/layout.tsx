@@ -9,10 +9,10 @@ import {
   Users,
   Image as ImageIcon,
   BookText,
-  Menu
+  Menu,
+  FilePen,
 } from 'lucide-react';
 
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -29,17 +29,18 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { Input } from '@/components/ui/input';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const navItems = [
     { href: '/admin/dashboard', icon: Home, label: 'Dashboard' },
     { href: '/admin/dashboard/portfolio', icon: ImageIcon, label: 'Portfolio' },
-    { href: '#', icon: Package, label: 'Services' },
+    { href: '/admin/dashboard/services', icon: Package, label: 'Services' },
     { href: '#', icon: BookText, label: 'Blog Posts' },
+    { href: '#', icon: FilePen, label: 'Content' },
     { href: '#', icon: Users, label: 'Team' },
     { href: '#', icon: LineChart, label: 'Analytics' },
+    { href: '/admin/dashboard/settings', icon: Settings, label: 'Settings' },
   ];
 
   return (
@@ -126,7 +127,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             <DropdownMenuContent align="end">
               <DropdownMenuLabel>My Account</DropdownMenuLabel>
               <DropdownMenuSeparator />
-              <DropdownMenuItem>Settings</DropdownMenuItem>
+              <DropdownMenuItem asChild><Link href="/admin/dashboard/settings">Settings</Link></DropdownMenuItem>
               <DropdownMenuItem>Support</DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem>Logout</DropdownMenuItem>
