@@ -22,6 +22,10 @@ export default function QuillEditor({ value, onChange }: QuillEditorProps) {
     ],
   };
 
+  if (!ReactQuill) {
+    return <div>Loading Editor...</div>;
+  }
+
   return (
     <div className="bg-white">
       <ReactQuill
