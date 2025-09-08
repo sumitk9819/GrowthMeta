@@ -87,7 +87,7 @@ const TiptapEditor = ({ value, onChange, placeholder }: TiptapEditorProps) => {
 
   const addImage = useCallback((url: string, alt: string) => {
     if (url && editor) {
-      editor.chain().focus().setImage({ src: url, alt: alt }).run()
+      editor.chain().focus().setImage({ src: url, alt: alt }).createParagraphNear().run()
     }
   }, [editor]);
 
