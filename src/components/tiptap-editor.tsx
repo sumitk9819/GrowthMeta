@@ -47,7 +47,7 @@ const TiptapEditor = ({ value, onChange, placeholder }: TiptapEditorProps) => {
       Image,
     ],
     content: value,
-    onUpdate: ({ editor }) => {
+    onBlur: ({ editor }) => {
       onChange(editor.getHTML());
     },
     editorProps: {
@@ -90,6 +90,7 @@ const TiptapEditor = ({ value, onChange, placeholder }: TiptapEditorProps) => {
     <div className="border rounded-md">
       <div className="p-2 flex flex-wrap items-center gap-1 border-b">
         <Button
+          type="button"
           variant={editor.isActive('bold') ? 'secondary' : 'ghost'}
           size="icon"
           onClick={() => editor.chain().focus().toggleBold().run()}
@@ -97,6 +98,7 @@ const TiptapEditor = ({ value, onChange, placeholder }: TiptapEditorProps) => {
           <Bold className="h-4 w-4" />
         </Button>
         <Button
+           type="button"
           variant={editor.isActive('italic') ? 'secondary' : 'ghost'}
           size="icon"
           onClick={() => editor.chain().focus().toggleItalic().run()}
@@ -104,6 +106,7 @@ const TiptapEditor = ({ value, onChange, placeholder }: TiptapEditorProps) => {
           <Italic className="h-4 w-4" />
         </Button>
         <Button
+           type="button"
           variant={editor.isActive('strike') ? 'secondary' : 'ghost'}
           size="icon"
           onClick={() => editor.chain().focus().toggleStrike().run()}
@@ -112,6 +115,7 @@ const TiptapEditor = ({ value, onChange, placeholder }: TiptapEditorProps) => {
         </Button>
         <Separator orientation="vertical" className="h-8 mx-1" />
         <Button
+           type="button"
           variant={editor.isActive('heading', { level: 2 }) ? 'secondary' : 'ghost'}
           size="icon"
           onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()}
@@ -119,6 +123,7 @@ const TiptapEditor = ({ value, onChange, placeholder }: TiptapEditorProps) => {
           <Heading2 className="h-4 w-4" />
         </Button>
         <Button
+           type="button"
           variant={editor.isActive('heading', { level: 3 }) ? 'secondary' : 'ghost'}
           size="icon"
           onClick={() => editor.chain().focus().toggleHeading({ level: 3 }).run()}
@@ -127,6 +132,7 @@ const TiptapEditor = ({ value, onChange, placeholder }: TiptapEditorProps) => {
         </Button>
          <Separator orientation="vertical" className="h-8 mx-1" />
         <Button
+           type="button"
           variant={editor.isActive('bulletList') ? 'secondary' : 'ghost'}
           size="icon"
           onClick={() => editor.chain().focus().toggleBulletList().run()}
@@ -134,6 +140,7 @@ const TiptapEditor = ({ value, onChange, placeholder }: TiptapEditorProps) => {
           <List className="h-4 w-4" />
         </Button>
         <Button
+           type="button"
           variant={editor.isActive('orderedList') ? 'secondary' : 'ghost'}
           size="icon"
           onClick={() => editor.chain().focus().toggleOrderedList().run()}
@@ -141,6 +148,7 @@ const TiptapEditor = ({ value, onChange, placeholder }: TiptapEditorProps) => {
           <ListOrdered className="h-4 w-4" />
         </Button>
          <Button
+           type="button"
           variant={editor.isActive('blockquote') ? 'secondary' : 'ghost'}
           size="icon"
           onClick={() => editor.chain().focus().toggleBlockquote().run()}
@@ -149,6 +157,7 @@ const TiptapEditor = ({ value, onChange, placeholder }: TiptapEditorProps) => {
         </Button>
          <Separator orientation="vertical" className="h-8 mx-1" />
          <Button
+           type="button"
           variant={editor.isActive('link') ? 'secondary' : 'ghost'}
           size="icon"
           onClick={setLink}
@@ -156,6 +165,7 @@ const TiptapEditor = ({ value, onChange, placeholder }: TiptapEditorProps) => {
           <LinkIcon className="h-4 w-4" />
         </Button>
          <Button
+           type="button"
           variant='ghost'
           size="icon"
           onClick={() => setIsMediaLibraryOpen(true)}
