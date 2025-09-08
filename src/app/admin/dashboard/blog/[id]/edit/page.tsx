@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import BlogForm from '@/components/blog-form';
 import { blogPosts } from '@/lib/data';
 
-export default function EditPostPage({ params }: { params: { id: string } }) {
+export default async function EditPostPage({ params }: { params: { id: string } }) {
   const post = blogPosts.find((p) => p.id === params.id);
 
   if (!post) {
