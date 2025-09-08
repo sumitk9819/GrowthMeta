@@ -23,7 +23,6 @@ import type { BlogPost } from '@/lib/types';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import Image from 'next/image';
 import { Switch } from './ui/switch';
-import QuillEditor from './quill-editor';
 
 const formSchema = z.object({
   title: z.string().min(2, { message: 'Title must be at least 2 characters.' }),
@@ -106,7 +105,7 @@ export default function BlogForm({ initialData }: BlogFormProps) {
                         <FormItem>
                             <FormLabel>Content</FormLabel>
                              <FormControl>
-                                <QuillEditor {...field} />
+                                <Textarea placeholder="Write your blog post here..." rows={15} {...field} />
                             </FormControl>
                             <FormMessage />
                         </FormItem>
