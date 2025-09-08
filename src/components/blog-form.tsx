@@ -5,8 +5,6 @@ import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { useRouter } from 'next/navigation';
 import React, { useRef, useState } from 'react';
-import { Bold, Italic, Heading2, Heading3, Link, List, Image as ImageIcon } from 'lucide-react';
-
 
 import { Button } from '@/components/ui/button';
 import {
@@ -25,8 +23,6 @@ import type { BlogPost } from '@/lib/types';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import Image from 'next/image';
 import { Switch } from './ui/switch';
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from './ui/tooltip';
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from './ui/dialog';
 
 const formSchema = z.object({
   title: z.string().min(2, { message: 'Title must be at least 2 characters.' }),
@@ -48,127 +44,9 @@ interface BlogFormProps {
   initialData?: BlogPost;
 }
 
-const MediaLibrary = ({ onSelectImage, setOpen }: { onSelectImage: (url: string) => void, setOpen: (open: boolean) => void }) => {
-    const images = Array.from({ length: 12 }, (_, i) => ({
-        id: i + 1,
-        url: `https://picsum.photos/400/300?random=${i + 1}`,
-        alt: `Random image ${i + 1}`
-    }));
-
-    const handleSelect = (url: string) => {
-        onSelectImage(url);
-        setOpen(false);
-    }
-
-    return (
-        <DialogContent className="max-w-4xl">
-            <DialogHeader>
-                <DialogTitle>Media Library</DialogTitle>
-                <DialogDescription>
-                    Select an image to insert into your post.
-                </DialogDescription>
-            </DialogHeader>
-            <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4 max-h-[60vh] overflow-y-auto p-4">
-                {images.map(image => (
-                    <div key={image.id} className="cursor-pointer group" onClick={() => handleSelect(image.url)}>
-                        <Image
-                            src={image.url}
-                            alt={image.alt}
-                            width={200}
-                            height={150}
-                            className="w-full h-full object-cover rounded-md transition-transform transform group-hover:scale-105"
-                        />
-                    </div>
-                ))}
-            </div>
-        </DialogContent>
-    );
-};
-
-
-const MarkdownToolbar = ({ textareaRef, onValueChange }: { textareaRef: React.RefObject<HTMLTextAreaElement>, onValueChange: (value: string) => void }) => {
-    const [isMediaLibraryOpen, setMediaLibraryOpen] = useState(false);
-
-    const insertText = (syntax: { prefix: string; suffix?: string, defaultText?: string }) => {
-        const textarea = textareaRef.current;
-        if (!textarea) return;
-
-        const start = textarea.selectionStart;
-        const end = textarea.selectionEnd;
-        const selectedText = textarea.value.substring(start, end);
-        const textToInsert = syntax.defaultText || selectedText;
-        const newText = `${syntax.prefix}${textToInsert}${syntax.suffix || ''}`;
-        
-        const updatedValue = textarea.value.substring(0, start) + newText + textarea.value.substring(end);
-        onValueChange(updatedValue);
-
-        textarea.focus();
-        setTimeout(() => {
-             const newCursorPos = start + syntax.prefix.length;
-            textarea.setSelectionRange(newCursorPos, newCursorPos + textToInsert.length);
-        }, 0);
-    };
-
-    const handleLinkInsert = () => {
-        const url = prompt("Enter the URL:");
-        if (url) {
-            insertText({ prefix: `[`, suffix: `](${url})`, defaultText: 'link text' });
-        }
-    };
-
-    const handleImageInsert = (url: string) => {
-        insertText({ prefix: `![Alt text](${url})`, suffix: '' });
-    }
-
-    const toolbarButtons = [
-        { icon: Heading2, tooltip: 'H2', onClick: () => insertText({ prefix: '## ', defaultText: 'Heading 2' }) },
-        { icon: Heading3, tooltip: 'H3', onClick: () => insertText({ prefix: '### ', defaultText: 'Heading 3' }) },
-        { icon: Bold, tooltip: 'Bold', onClick: () => insertText({ prefix: '**', suffix: '**', defaultText: 'bold text' }) },
-        { icon: Italic, tooltip: 'Italic', onClick: () => insertText({ prefix: '*', suffix: '*', defaultText: 'italic text' }) },
-        { icon: List, tooltip: 'Bulleted List', onClick: () => insertText({ prefix: '\n- ', defaultText: 'List item' }) },
-        { icon: Link, tooltip: 'Insert Link', onClick: handleLinkInsert },
-    ]
-
-    return (
-        <TooltipProvider>
-            <div className="flex items-center gap-1 border-b mb-2 pb-2">
-                {toolbarButtons.map(({ icon: Icon, tooltip, onClick }) => (
-                     <Tooltip key={tooltip}>
-                        <TooltipTrigger asChild>
-                             <Button type="button" variant="outline" size="icon" className="h-8 w-8" onClick={onClick}>
-                                <Icon className="h-4 w-4" />
-                            </Button>
-                        </TooltipTrigger>
-                        <TooltipContent>
-                            <p>{tooltip}</p>
-                        </TooltipContent>
-                    </Tooltip>
-                ))}
-                <Dialog open={isMediaLibraryOpen} onOpenChange={setMediaLibraryOpen}>
-                    <Tooltip>
-                        <TooltipTrigger asChild>
-                            <DialogTrigger asChild>
-                                <Button type="button" variant="outline" size="icon" className="h-8 w-8">
-                                    <ImageIcon className="h-4 w-4" />
-                                </Button>
-                            </DialogTrigger>
-                        </TooltipTrigger>
-                        <TooltipContent>
-                            <p>Insert Image</p>
-                        </TooltipContent>
-                    </Tooltip>
-                    <MediaLibrary onSelectImage={handleImageInsert} setOpen={setMediaLibraryOpen} />
-                </Dialog>
-            </div>
-        </TooltipProvider>
-    );
-};
-
 export default function BlogForm({ initialData }: BlogFormProps) {
   const { toast } = useToast();
   const router = useRouter();
-  const contentRef = useRef<HTMLTextAreaElement>(null);
-
 
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
@@ -206,7 +84,7 @@ export default function BlogForm({ initialData }: BlogFormProps) {
             <Card>
                 <CardHeader>
                     <CardTitle>Post Content</CardTitle>
-                    <CardDescription>Fill in the details for your blog post. Use the toolbar for easy formatting.</CardDescription>
+                    <CardDescription>Fill in the details for your blog post.</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-6">
                     <FormField
@@ -225,19 +103,14 @@ export default function BlogForm({ initialData }: BlogFormProps) {
                         name="content"
                         render={({ field }) => (
                         <FormItem>
-                            <FormLabel>Content (Markdown)</FormLabel>
+                            <FormLabel>Content</FormLabel>
                              <FormControl>
-                                <div>
-                                    <MarkdownToolbar textareaRef={contentRef} onValueChange={field.onChange} />
-                                    <Textarea
-                                        placeholder="Write your post here... Use Markdown for formatting."
-                                        rows={15}
-                                        {...field}
-                                        ref={contentRef}
-                                    />
-                                </div>
+                                <Textarea
+                                    placeholder="Write your post here..."
+                                    rows={15}
+                                    {...field}
+                                />
                             </FormControl>
-                             <FormDescription>Supports headings, lists, bold, italics, images, and links.</FormDescription>
                             <FormMessage />
                         </FormItem>
                         )}

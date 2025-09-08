@@ -2,7 +2,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, Calendar, User } from 'lucide-react';
-import ReactMarkdown from 'react-markdown';
 
 import { blogPosts } from '@/lib/data';
 import { Badge } from '@/components/ui/badge';
@@ -66,7 +65,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
           />
 
           <div className="prose prose-lg dark:prose-invert max-w-none">
-             <ReactMarkdown>{post.content}</ReactMarkdown>
+             <p>{post.content}</p>
           </div>
 
           <Separator />
