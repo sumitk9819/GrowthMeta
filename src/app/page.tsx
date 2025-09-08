@@ -12,7 +12,7 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { featuredPortfolio, services, testimonials, clientLogos, faqs } from '@/lib/data';
+import { blogPosts, services, testimonials, clientLogos, faqs } from '@/lib/data';
 import {
   Carousel,
   CarouselContent,
@@ -231,23 +231,23 @@ export default function Home() {
             </div>
           </div>
           <div className="mx-auto grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8 mt-12">
-            {featuredPortfolio.map((item) => (
-              <Link href={`/portfolio/${item.slug}`} key={item.id} className="group block">
+            {blogPosts.filter(p => p.status === 'published').slice(0, 3).map((item) => (
+              <Link href={`/blog/${item.slug}`} key={item.id} className="group block">
                 <Card className="overflow-hidden h-full transform transition-all duration-300 hover:shadow-xl hover:-translate-y-2 flex flex-col">
                   <Image
                     src={item.imageUrl}
                     width={600}
                     height={400}
-                    alt={item.title}
+                    alt={item.imageAlt}
                     data-ai-hint="website project screenshot"
                     className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
                   />
                   <CardHeader>
-                    <CardDescription>{item.category}</CardDescription>
+                    <CardDescription>{new Date(item.publishDate).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</CardDescription>
                     <CardTitle className="font-headline group-hover:text-primary transition-colors">{item.title}</CardTitle>
                   </CardHeader>
                    <CardContent className="flex-grow">
-                     <p className="text-muted-foreground text-sm line-clamp-3">{item.description}</p>
+                     <p className="text-muted-foreground text-sm line-clamp-3">{item.metaDescription}</p>
                    </CardContent>
                    <CardFooter>
                        <span className="text-primary font-semibold">Read More <ArrowRight className="inline-block w-4 h-4 ml-1"/></span>
@@ -258,7 +258,7 @@ export default function Home() {
           </div>
           <div className="text-center mt-12">
             <Button asChild size="lg" variant="outline">
-              <Link href="/portfolio">
+              <Link href="/blog">
                 View All Articles
               </Link>
             </Button>
@@ -306,5 +306,3 @@ export default function Home() {
     </div>
   );
 }
-
-    

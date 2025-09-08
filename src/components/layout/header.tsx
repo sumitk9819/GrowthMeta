@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, ChevronDown } from 'lucide-react';
 import { useState } from 'react';
 
 import { cn } from '@/lib/utils';
@@ -20,13 +20,9 @@ const navLinks = [
   { 
     href: '/services', 
     label: 'Services',
-    subLinks: [
-        { href: '/services/seo', label: 'Search Engine Optimization' },
-        { href: '/services/ppc', label: 'Pay-Per-Click Advertising' },
-        { href: '/services/social', label: 'Social Media Management' },
-    ]
   },
   { href: '/portfolio', label: 'Portfolio' },
+  { href: '/blog', label: 'Blog' },
   { href: '/why-us', label: 'Why Us' },
   { href: '/contact', label: 'Contact' },
 ];
@@ -45,39 +41,18 @@ export default function Header() {
         
         <nav className="hidden md:flex items-center space-x-8 text-sm font-medium">
           {navLinks.map((link) => (
-            link.subLinks ? (
-                <DropdownMenu key={link.href}>
-                    <DropdownMenuTrigger asChild>
-                         <Link
-                            href={link.href}
-                            className={cn(
-                                'transition-colors hover:text-primary flex items-center gap-1',
-                                pathname.startsWith(link.href) ? 'text-primary font-semibold' : 'text-muted-foreground'
-                            )}
-                            >
-                            {link.label}
-                        </Link>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent>
-                        {link.subLinks.map(subLink => (
-                            <DropdownMenuItem key={subLink.href} asChild>
-                                <Link href={subLink.href}>{subLink.label}</Link>
-                            </DropdownMenuItem>
-                        ))}
-                    </DropdownMenuContent>
-                </DropdownMenu>
-            ) : (
-                <Link
-                key={link.href}
-                href={link.href}
-                className={cn(
-                    'transition-colors hover:text-primary',
-                    pathname === link.href ? 'text-primary font-semibold' : 'text-muted-foreground'
-                )}
-                >
-                {link.label}
-                </Link>
-            )
+            <Link
+            key={link.href}
+            href={link.href}
+            className={cn(
+                'transition-colors hover:text-primary',
+                pathname === link.href || (link.href !== '/' && pathname.startsWith(link.href)) 
+                    ? 'text-primary font-semibold' 
+                    : 'text-muted-foreground'
+            )}
+            >
+            {link.label}
+            </Link>
           ))}
         </nav>
 
@@ -108,7 +83,9 @@ export default function Header() {
                 onClick={() => setIsMobileMenuOpen(false)}
                 className={cn(
                   'w-full text-center p-2 rounded-md transition-colors hover:bg-muted',
-                  pathname === link.href ? 'text-primary font-semibold bg-muted' : 'text-muted-foreground'
+                   pathname === link.href || (link.href !== '/' && pathname.startsWith(link.href)) 
+                    ? 'text-primary font-semibold bg-muted' 
+                    : 'text-muted-foreground'
                 )}
               >
                 {link.label}
