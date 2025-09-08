@@ -4,7 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { useRouter } from 'next/navigation';
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import { Bold, Italic, Heading2, Heading3, Link, List, Image as ImageIcon } from 'lucide-react';
 
 
@@ -26,6 +26,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import Image from 'next/image';
 import { Switch } from './ui/switch';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from './ui/tooltip';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from './ui/dialog';
 
 const formSchema = z.object({
   title: z.string().min(2, { message: 'Title must be at least 2 characters.' }),
@@ -47,7 +48,47 @@ interface BlogFormProps {
   initialData?: BlogPost;
 }
 
+const MediaLibrary = ({ onSelectImage, setOpen }: { onSelectImage: (url: string) => void, setOpen: (open: boolean) => void }) => {
+    const images = Array.from({ length: 12 }, (_, i) => ({
+        id: i + 1,
+        url: `https://picsum.photos/400/300?random=${i + 1}`,
+        alt: `Random image ${i + 1}`
+    }));
+
+    const handleSelect = (url: string) => {
+        onSelectImage(url);
+        setOpen(false);
+    }
+
+    return (
+        <DialogContent className="max-w-4xl">
+            <DialogHeader>
+                <DialogTitle>Media Library</DialogTitle>
+                <DialogDescription>
+                    Select an image to insert into your post.
+                </DialogDescription>
+            </DialogHeader>
+            <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4 max-h-[60vh] overflow-y-auto p-4">
+                {images.map(image => (
+                    <div key={image.id} className="cursor-pointer group" onClick={() => handleSelect(image.url)}>
+                        <Image
+                            src={image.url}
+                            alt={image.alt}
+                            width={200}
+                            height={150}
+                            className="w-full h-full object-cover rounded-md transition-transform transform group-hover:scale-105"
+                        />
+                    </div>
+                ))}
+            </div>
+        </DialogContent>
+    );
+};
+
+
 const MarkdownToolbar = ({ textareaRef, onValueChange }: { textareaRef: React.RefObject<HTMLTextAreaElement>, onValueChange: (value: string) => void }) => {
+    const [isMediaLibraryOpen, setMediaLibraryOpen] = useState(false);
+
     const insertText = (syntax: { prefix: string; suffix?: string, defaultText?: string }) => {
         const textarea = textareaRef.current;
         if (!textarea) return;
@@ -75,12 +116,8 @@ const MarkdownToolbar = ({ textareaRef, onValueChange }: { textareaRef: React.Re
         }
     };
 
-    const handleImageInsert = () => {
-         const imageUrl = prompt("Enter the image URL:");
-         const altText = prompt("Enter the alt text:");
-        if (imageUrl) {
-            insertText({ prefix: `![${altText || ''}](${imageUrl})`, suffix: '' });
-        }
+    const handleImageInsert = (url: string) => {
+        insertText({ prefix: `![Alt text](${url})`, suffix: '' });
     }
 
     const toolbarButtons = [
@@ -90,7 +127,6 @@ const MarkdownToolbar = ({ textareaRef, onValueChange }: { textareaRef: React.Re
         { icon: Italic, tooltip: 'Italic', onClick: () => insertText({ prefix: '*', suffix: '*', defaultText: 'italic text' }) },
         { icon: List, tooltip: 'Bulleted List', onClick: () => insertText({ prefix: '\n- ', defaultText: 'List item' }) },
         { icon: Link, tooltip: 'Insert Link', onClick: handleLinkInsert },
-        { icon: ImageIcon, tooltip: 'Insert Image', onClick: handleImageInsert },
     ]
 
     return (
@@ -108,6 +144,21 @@ const MarkdownToolbar = ({ textareaRef, onValueChange }: { textareaRef: React.Re
                         </TooltipContent>
                     </Tooltip>
                 ))}
+                <Dialog open={isMediaLibraryOpen} onOpenChange={setMediaLibraryOpen}>
+                    <Tooltip>
+                        <TooltipTrigger asChild>
+                            <DialogTrigger asChild>
+                                <Button type="button" variant="outline" size="icon" className="h-8 w-8">
+                                    <ImageIcon className="h-4 w-4" />
+                                </Button>
+                            </DialogTrigger>
+                        </TooltipTrigger>
+                        <TooltipContent>
+                            <p>Insert Image</p>
+                        </TooltipContent>
+                    </Tooltip>
+                    <MediaLibrary onSelectImage={handleImageInsert} setOpen={setMediaLibraryOpen} />
+                </Dialog>
             </div>
         </TooltipProvider>
     );
@@ -350,5 +401,3 @@ export default function BlogForm({ initialData }: BlogFormProps) {
     </Form>
   );
 }
-
-    
