@@ -73,6 +73,7 @@ export default function BlogForm({ initialData }: BlogFormProps) {
       description: `"${data.title}" has been saved successfully.`,
     });
     router.push('/admin/dashboard/blog');
+    router.refresh();
   };
 
   return (
@@ -236,7 +237,10 @@ export default function BlogForm({ initialData }: BlogFormProps) {
                             <FormLabel>Image URL</FormLabel>
                             <FormControl><Input placeholder="https://..." {...field} /></FormControl>
                             {field.value && (
-                                <Image src={field.value} alt="Preview" width={200} height={150} className="mt-2 rounded-md object-cover"/>
+                                <div className="mt-4">
+                                     <p className="text-sm font-medium mb-2">Image Preview:</p>
+                                     <Image src={field.value} alt="Featured image preview" width={300} height={200} className="mt-2 rounded-md object-cover w-full aspect-video"/>
+                                </div>
                             )}
                             <FormMessage />
                         </FormItem>
