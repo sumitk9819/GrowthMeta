@@ -10,12 +10,13 @@ import {
   Package2,
   Settings,
   Users,
-  Image as ImageIcon,
+  ImageIcon,
   BookText,
   Menu,
   FilePen,
   Link2,
   Star,
+  Library,
 } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
@@ -44,6 +45,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     { href: '/admin/dashboard', icon: Home, label: 'Dashboard' },
     { href: '/admin/dashboard/portfolio', icon: ImageIcon, label: 'Portfolio' },
     { href: '/admin/dashboard/blog', icon: BookText, label: 'Blog Posts' },
+    { href: '/admin/dashboard/media', icon: Library, label: 'Media Library' },
     { href: '/admin/dashboard/services', icon: Package, label: 'Services' },
     { href: '/admin/dashboard/redirects', icon: Link2, label: 'Redirects' },
     { href: '/admin/dashboard/settings', icon: Settings, label: 'Settings' },

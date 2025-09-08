@@ -23,7 +23,7 @@ import { Button } from './ui/button';
 import { Separator } from './ui/separator';
 import { Popover, PopoverContent, PopoverTrigger } from './ui/popover';
 import { Input } from './ui/input';
-import MediaLibrary from './media-library';
+import { MediaLibraryDialog } from './media-library';
 
 interface TiptapEditorProps {
   value: string;
@@ -206,7 +206,7 @@ const TiptapEditor = ({ value, onChange, placeholder }: TiptapEditorProps) => {
         </Button>
       </div>
       <EditorContent editor={editor} />
-      <MediaLibrary 
+      <MediaLibraryDialog 
         open={isMediaLibraryOpen}
         onOpenChange={setIsMediaLibraryOpen}
         onImageSelect={addImage}
