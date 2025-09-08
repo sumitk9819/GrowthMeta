@@ -1,4 +1,7 @@
+'use client';
+
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import {
   Bell,
   Home,
@@ -31,8 +34,10 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { cn } from '@/lib/utils';
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
   const navItems = [
     { href: '/admin/dashboard', icon: Home, label: 'Dashboard' },
     { href: '/admin/dashboard/portfolio', icon: ImageIcon, label: 'Portfolio' },
@@ -41,6 +46,10 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     { href: '/admin/dashboard/redirects', icon: Link2, label: 'Redirects' },
     { href: '/admin/dashboard/settings', icon: Settings, label: 'Settings' },
   ];
+
+  const isActive = (href: string) => {
+    return pathname === href;
+  };
 
   return (
     <div className="grid min-h-screen w-full md:grid-cols-[220px_1fr] lg:grid-cols-[280px_1fr]">
@@ -62,7 +71,10 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                 <Link
                   key={item.label}
                   href={item.href}
-                  className="flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary"
+                  className={cn(
+                    'flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary',
+                    isActive(item.href) && 'bg-muted text-primary'
+                  )}
                 >
                   <item.icon className="h-4 w-4" />
                   {item.label}
@@ -106,7 +118,10 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                     <Link
                     key={item.label}
                     href={item.href}
-                    className="flex items-center gap-4 rounded-xl px-3 py-2 text-muted-foreground hover:text-foreground"
+                    className={cn(
+                      'flex items-center gap-4 rounded-xl px-3 py-2 text-muted-foreground hover:text-foreground',
+                       isActive(item.href) && 'bg-muted text-foreground'
+                    )}
                     >
                     <item.icon className="h-5 w-5" />
                     {item.label}

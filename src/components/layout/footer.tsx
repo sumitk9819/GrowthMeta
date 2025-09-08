@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { Github, Twitter, Linkedin } from 'lucide-react';
+import { Github, Twitter, Linkedin, Loader2 } from 'lucide-react';
 import { Icons } from '@/components/icons';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
@@ -11,18 +11,23 @@ import { useState } from 'react';
 export default function Footer() {
   const { toast } = useToast();
   const [email, setEmail] = useState('');
+  const [isSubscribing, setIsSubscribing] = useState(false);
 
-  const handleSubscribe = (e: React.FormEvent) => {
+  const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email) return;
 
+    setIsSubscribing(true);
     // Simulate API call
+    await new Promise(resolve => setTimeout(resolve, 1000));
     console.log('Subscribing email:', email);
+    
     toast({
       title: 'Subscribed!',
       description: 'Thank you for subscribing to our newsletter.',
     });
     setEmail('');
+    setIsSubscribing(false);
   };
 
   return (
@@ -64,8 +69,8 @@ export default function Footer() {
            <div>
             <h3 className="text-lg font-semibold mb-4 font-headline text-white">Company</h3>
             <ul className="space-y-2">
-              <li><Link href="/why-us" className="text-gray-400 hover:text-white transition-colors">About Us</Link></li>
-              <li><Link href="/portfolio" className="text-gray-400 hover:text-white transition-colors">Case Studies</Link></li>
+              <li><Link href="/why-us" className="text-gray-400 hover:text-white transition-colors">Why Us</Link></li>
+              <li><Link href="/portfolio" className="text-gray-400 hover:text-white transition-colors">Portfolio</Link></li>
               <li><Link href="/blog" className="text-gray-400 hover:text-white transition-colors">Blog</Link></li>
               <li><Link href="/contact" className="text-gray-400 hover:text-white transition-colors">Contact</Link></li>
             </ul>
@@ -80,8 +85,11 @@ export default function Footer() {
                   className="bg-gray-800 border-gray-700 text-white" 
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
+                  disabled={isSubscribing}
                 />
-                <Button type="submit" className="bg-primary hover:bg-primary/90">Subscribe</Button>
+                <Button type="submit" className="bg-primary hover:bg-primary/90" disabled={isSubscribing}>
+                  {isSubscribing ? <Loader2 className="animate-spin" /> : 'Subscribe'}
+                </Button>
              </form>
           </div>
         </div>

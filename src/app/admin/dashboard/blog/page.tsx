@@ -20,10 +20,9 @@ import {
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { blogPosts } from '@/lib/data';
-import Image from 'next/image';
+import { blogPosts as allBlogPosts } from '@/lib/data';
 import { Input } from '@/components/ui/input';
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -40,7 +39,14 @@ import type { BlogPost } from '@/lib/types';
 export default function BlogManagementPage() {
   const [showDeleteDialog, setShowDeleteDialog] = useState(false);
   const [postToDelete, setPostToDelete] = useState<BlogPost | null>(null);
+  const [searchTerm, setSearchTerm] = useState('');
   const { toast } = useToast();
+
+  const filteredBlogPosts = useMemo(() => {
+    return allBlogPosts.filter((post) =>
+      post.title.toLowerCase().includes(searchTerm.toLowerCase())
+    );
+  }, [searchTerm]);
 
   const handleDeleteClick = (post: BlogPost) => {
     setPostToDelete(post);
@@ -49,8 +55,6 @@ export default function BlogManagementPage() {
 
   const handleDeleteConfirm = () => {
     if (!postToDelete) return;
-    // Here you would typically call an API to delete the post.
-    // For this demo, we'll just show a confirmation toast.
     console.log(`Deleting post: ${postToDelete.title}`);
     toast({
       title: 'Post Deleted',
@@ -58,7 +62,6 @@ export default function BlogManagementPage() {
     });
     setShowDeleteDialog(false);
     setPostToDelete(null);
-    // You would also need to refetch the data or update the state to remove the item from the list.
   };
 
   return (
@@ -68,7 +71,12 @@ export default function BlogManagementPage() {
             <h1 className="font-semibold text-3xl font-headline">Blog Posts</h1>
         </div>
         <div className="ml-auto flex items-center gap-2">
-            <Input placeholder="Search posts..." className="w-64" />
+            <Input 
+              placeholder="Search posts..." 
+              className="w-64"
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+            />
             <Button size="sm" asChild>
                 <Link href="/admin/dashboard/blog/new">
                 <PlusCircle className="h-4 w-4 mr-2" />
@@ -98,7 +106,7 @@ export default function BlogManagementPage() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {blogPosts.map((post) => (
+              {filteredBlogPosts.map((post) => (
                 <TableRow key={post.id}>
                   <TableCell className="font-medium">{post.title}</TableCell>
                   <TableCell>

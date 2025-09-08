@@ -4,6 +4,7 @@ import { cn } from '@/lib/utils';
 import { Toaster } from '@/components/ui/toaster';
 import Header from '@/components/layout/header';
 import Footer from '@/components/layout/footer';
+import BackToTop from '@/components/back-to-top';
 
 export const metadata: Metadata = {
   title: 'Growth Meta - Crafting Digital Excellence',
@@ -31,6 +32,7 @@ export default function RootLayout({
         <main className="flex-grow">{children}</main>
         <Footer />
         <Toaster />
+        <BackToTop />
       </body>
     </html>
   );

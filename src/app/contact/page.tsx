@@ -1,7 +1,7 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useActionState } from 'react';
+import { useActionState, useTransition } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { useEffect } from 'react';
@@ -34,6 +34,8 @@ type FormData = z.infer<typeof formSchema>;
 export default function ContactPage() {
   const { toast } = useToast();
   const [state, formAction] = useActionState(submitInquiry, { message: '', success: false });
+  const [isPending, startTransition] = useTransition();
+
 
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
@@ -62,6 +64,16 @@ export default function ContactPage() {
       }
     }
   }, [state, toast, form]);
+
+  const onFormSubmit = (formData: FormData) => {
+    startTransition(() => {
+        const data = new FormData();
+        Object.entries(formData).forEach(([key, value]) => {
+            data.append(key, value);
+        });
+        formAction(data);
+    });
+  };
 
   return (
     <div className="container mx-auto px-4 py-12 md:px-6 md:py-16">
@@ -108,7 +120,7 @@ export default function ContactPage() {
             </CardHeader>
             <CardContent>
               <Form {...form}>
-                <form action={formAction} className="space-y-6">
+                <form onSubmit={form.handleSubmit(onFormSubmit)} className="space-y-6">
                   <FormField
                     control={form.control}
                     name="name"
@@ -161,8 +173,8 @@ export default function ContactPage() {
                       </FormItem>
                     )}
                   />
-                  <Button type="submit" size="lg" className="w-full bg-accent hover:bg-accent/90">
-                    Send Message
+                  <Button type="submit" size="lg" className="w-full bg-accent hover:bg-accent/90" disabled={isPending}>
+                    {isPending ? 'Sending...' : 'Send Message'}
                   </Button>
                 </form>
               </Form>

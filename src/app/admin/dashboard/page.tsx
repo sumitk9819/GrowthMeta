@@ -31,11 +31,12 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
-import { portfolioItems } from "@/lib/data"
+import { portfolioItems, blogPosts } from "@/lib/data"
 
 export default function Dashboard() {
   const publishedCount = portfolioItems.filter(p => p.status === 'published').length;
   const draftCount = portfolioItems.filter(p => p.status === 'draft').length;
+  const blogPostCount = blogPosts.length;
     
   return (
     <>
@@ -74,7 +75,7 @@ export default function Dashboard() {
             <BookText className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">+12</div>
+            <div className="text-2xl font-bold">{blogPostCount}</div>
             <p className="text-xs text-muted-foreground">
               +19% from last month
             </p>
@@ -102,6 +103,12 @@ export default function Dashboard() {
                 Recent inquiries from the contact form.
               </CardDescription>
             </div>
+            <Button asChild size="sm" className="ml-auto gap-1">
+              <Link href="/contact">
+                View All
+                <ArrowUpRight className="h-4 w-4" />
+              </Link>
+            </Button>
           </CardHeader>
           <CardContent>
             <Table>
