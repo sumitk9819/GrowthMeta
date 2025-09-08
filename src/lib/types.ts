@@ -19,6 +19,22 @@ export interface PortfolioItem {
   status: 'draft' | 'published';
 }
 
+export interface BlogPost {
+  id: string;
+  slug: string;
+  title: string;
+  content: string; // Markdown content
+  author: string;
+  publishDate: string; // ISO 8601 format
+  status: 'draft' | 'published';
+  imageUrl: string;
+  imageAlt: string;
+  seoTitle: string;
+  metaDescription: string;
+  canonicalUrl?: string;
+  schemaMarkup?: string; // JSON-LD
+}
+
 export interface Testimonial {
     name: string;
     title:string;

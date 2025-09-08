@@ -1,4 +1,4 @@
-import type { PortfolioItem, Service, Testimonial, ClientLogo, TeamMember, ProcessStep, FAQ } from '@/lib/types';
+import type { PortfolioItem, Service, Testimonial, ClientLogo, TeamMember, ProcessStep, FAQ, BlogPost } from '@/lib/types';
 import { Code, Megaphone, Paintbrush, Bot, BarChart, ShieldCheck } from 'lucide-react';
 
 export const services: Service[] = [
@@ -182,7 +182,7 @@ export const processSteps: ProcessStep[] = [
     {
         step: 3,
         title: 'Development & Implementation',
-        description: "With the design approved, our developers bring it to life, writing clean, efficient, and scalable code. We follow best practices to build a high-quality product, and you will be kept in the loop with regular progress updates."
+        description: "With the design approved, our developers bring it to life, writing clean, efficient, and scalable code. We follow best practices to build a high-quality product, and you'll be kept in the loop with regular progress updates."
     },
     {
         step: 4,
@@ -216,5 +216,47 @@ export const faqs: FAQ[] = [
   {
     question: "Do you provide ongoing support and maintenance?",
     answer: "Yes, we offer ongoing support and maintenance packages to ensure your website remains secure, up-to-date, and performant. We believe in building long-term partnerships with our clients to support their continued growth."
+  }
+];
+
+export const blogPosts: BlogPost[] = [
+  {
+    id: '1',
+    slug: 'ultimate-guide-to-seo',
+    title: 'The Ultimate Guide to SEO in 2024',
+    content: 'This is placeholder content for the ultimate guide to SEO. ## H2 Heading \n\n - List item 1 \n - List item 2',
+    author: 'John Doe',
+    publishDate: '2024-08-15T10:00:00Z',
+    status: 'published',
+    imageUrl: 'https://picsum.photos/1200/800?random=30',
+    imageAlt: 'A diagram explaining SEO concepts',
+    seoTitle: 'The Ultimate Guide to SEO in 2024 | Growth Meta',
+    metaDescription: 'Master SEO in 2024 with our comprehensive guide. Learn about keyword research, on-page optimization, link building, and more.',
+  },
+  {
+    id: '2',
+    slug: 'power-of-programmatic-ads',
+    title: 'Unlocking the Power of Programmatic Advertising',
+    content: 'This is placeholder content for a post on programmatic advertising. ## H2 Heading \n\n - List item 1 \n - List item 2',
+    author: 'Jane Smith',
+    publishDate: '2024-08-20T14:00:00Z',
+    status: 'published',
+    imageUrl: 'https://picsum.photos/1200/800?random=31',
+    imageAlt: 'An abstract image representing digital advertising networks',
+    seoTitle: 'Programmatic Advertising Guide | Growth Meta',
+    metaDescription: 'Learn how programmatic advertising can automate your ad buying and reach your target audience more effectively.',
+  },
+  {
+    id: '3',
+    slug: 'crafting-brand-identity',
+    title: 'Crafting a Brand Identity That Resonates',
+    content: 'This is placeholder content for a post on branding. ## H2 Heading \n\n - List item 1 \n - List item 2',
+    author: 'Jane Smith',
+    publishDate: '2024-09-01T11:00:00Z',
+    status: 'draft',
+    imageUrl: 'https://picsum.photos/1200/800?random=32',
+    imageAlt: 'A mood board with various brand identity elements like colors and logos',
+    seoTitle: 'How to Craft a Brand Identity | Growth Meta',
+    metaDescription: 'A step-by-step guide to building a strong brand identity that connects with your audience and builds lasting loyalty.',
   }
 ];
