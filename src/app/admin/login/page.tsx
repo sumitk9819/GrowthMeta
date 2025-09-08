@@ -14,21 +14,23 @@ export default function LoginPage() {
           <CardDescription>Enter your email below to login to your account</CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="grid gap-4">
-            <div className="grid gap-2">
-              <Label htmlFor="email">Email</Label>
-              <Input id="email" type="email" placeholder="m@example.com" required defaultValue="admin@growthmeta.com" />
+          <form action="/admin/dashboard" method="GET">
+            <div className="grid gap-4">
+                <div className="grid gap-2">
+                <Label htmlFor="email">Email</Label>
+                <Input id="email" type="email" placeholder="m@example.com" required defaultValue="admin@growthmeta.com" />
+                </div>
+                <div className="grid gap-2">
+                <div className="flex items-center">
+                    <Label htmlFor="password">Password</Label>
+                </div>
+                <Input id="password" type="password" required defaultValue="password" />
+                </div>
+                <Button type="submit" className="w-full">
+                Login
+                </Button>
             </div>
-            <div className="grid gap-2">
-              <div className="flex items-center">
-                <Label htmlFor="password">Password</Label>
-              </div>
-              <Input id="password" type="password" required defaultValue="password" />
-            </div>
-            <Button asChild className="w-full">
-              <Link href="/admin/dashboard">Login</Link>
-            </Button>
-          </div>
+          </form>
           <div className="mt-4 text-center text-sm">
             <Link href="/" className="underline">
               Back to website
