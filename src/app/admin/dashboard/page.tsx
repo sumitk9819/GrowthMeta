@@ -102,12 +102,6 @@ export default function Dashboard() {
                 Recent inquiries from the contact form.
               </CardDescription>
             </div>
-            <Button asChild size="sm" className="ml-auto gap-1">
-              <Link href="#">
-                View All
-                <ArrowUpRight className="h-4 w-4" />
-              </Link>
-            </Button>
           </CardHeader>
           <CardContent>
             <Table>

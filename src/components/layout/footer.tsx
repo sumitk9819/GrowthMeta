@@ -1,10 +1,30 @@
+'use client';
+
 import Link from 'next/link';
 import { Github, Twitter, Linkedin } from 'lucide-react';
 import { Icons } from '@/components/icons';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
+import { useToast } from '@/hooks/use-toast';
+import { useState } from 'react';
 
 export default function Footer() {
+  const { toast } = useToast();
+  const [email, setEmail] = useState('');
+
+  const handleSubscribe = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!email) return;
+
+    // Simulate API call
+    console.log('Subscribing email:', email);
+    toast({
+      title: 'Subscribed!',
+      description: 'Thank you for subscribing to our newsletter.',
+    });
+    setEmail('');
+  };
+
   return (
     <footer className="bg-gray-900 text-gray-300">
       <div className="container py-12">
@@ -35,16 +55,16 @@ export default function Footer() {
           <div>
             <h3 className="text-lg font-semibold mb-4 font-headline text-white">Services</h3>
             <ul className="space-y-2">
-              <li><Link href="/services/seo" className="text-gray-400 hover:text-white transition-colors">SEO</Link></li>
-              <li><Link href="/services/ppc" className="text-gray-400 hover:text-white transition-colors">PPC Advertising</Link></li>
-              <li><Link href="/services/social" className="text-gray-400 hover:text-white transition-colors">Social Media</Link></li>
-              <li><Link href="/services/content" className="text-gray-400 hover:text-white transition-colors">Content Marketing</Link></li>
+              <li><Link href="/services" className="text-gray-400 hover:text-white transition-colors">Web Design</Link></li>
+              <li><Link href="/services" className="text-gray-400 hover:text-white transition-colors">Web Development</Link></li>
+              <li><Link href="/services" className="text-gray-400 hover:text-white transition-colors">Digital Marketing</Link></li>
+              <li><Link href="/services" className="text-gray-400 hover:text-white transition-colors">Branding</Link></li>
             </ul>
           </div>
            <div>
             <h3 className="text-lg font-semibold mb-4 font-headline text-white">Company</h3>
             <ul className="space-y-2">
-              <li><Link href="/about" className="text-gray-400 hover:text-white transition-colors">About Us</Link></li>
+              <li><Link href="/why-us" className="text-gray-400 hover:text-white transition-colors">About Us</Link></li>
               <li><Link href="/portfolio" className="text-gray-400 hover:text-white transition-colors">Case Studies</Link></li>
               <li><Link href="/blog" className="text-gray-400 hover:text-white transition-colors">Blog</Link></li>
               <li><Link href="/contact" className="text-gray-400 hover:text-white transition-colors">Contact</Link></li>
@@ -53,8 +73,14 @@ export default function Footer() {
           <div className="space-y-4">
              <h3 className="text-lg font-semibold font-headline text-white">Subscribe to our Newsletter</h3>
              <p className="text-gray-400">Get the latest insights and updates from our team.</p>
-             <form className="flex gap-2">
-                <Input type="email" placeholder="Enter your email" className="bg-gray-800 border-gray-700 text-white" />
+             <form className="flex gap-2" onSubmit={handleSubscribe}>
+                <Input 
+                  type="email" 
+                  placeholder="Enter your email" 
+                  className="bg-gray-800 border-gray-700 text-white" 
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                />
                 <Button type="submit" className="bg-primary hover:bg-primary/90">Subscribe</Button>
              </form>
           </div>

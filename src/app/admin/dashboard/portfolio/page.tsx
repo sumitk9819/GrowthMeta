@@ -1,3 +1,5 @@
+'use client';
+
 import Link from 'next/link';
 import { MoreHorizontal, PlusCircle } from 'lucide-react';
 import {
@@ -20,8 +22,45 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Badge } from '@/components/ui/badge';
 import { portfolioItems } from '@/lib/data';
 import Image from 'next/image';
+import { useState } from 'react';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
+import { useToast } from '@/hooks/use-toast';
+import type { PortfolioItem } from '@/lib/types';
 
 export default function PortfolioManagementPage() {
+  const [showDeleteDialog, setShowDeleteDialog] = useState(false);
+  const [itemToDelete, setItemToDelete] = useState<PortfolioItem | null>(null);
+  const { toast } = useToast();
+
+  const handleDeleteClick = (item: PortfolioItem) => {
+    setItemToDelete(item);
+    setShowDeleteDialog(true);
+  };
+
+  const handleDeleteConfirm = () => {
+    if (!itemToDelete) return;
+    // Here you would typically call an API to delete the item.
+    // For this demo, we'll just show a confirmation toast.
+    console.log(`Deleting portfolio item: ${itemToDelete.title}`);
+    toast({
+      title: 'Portfolio Item Deleted',
+      description: `The item "${itemToDelete.title}" has been deleted.`,
+    });
+    setShowDeleteDialog(false);
+    setItemToDelete(null);
+    // You would also need to refetch the data or update the state to remove the item from the list.
+  };
+
+
   return (
     <>
       <div className="flex items-center">
@@ -91,7 +130,7 @@ export default function PortfolioManagementPage() {
                         <DropdownMenuItem asChild>
                            <Link href={`/admin/dashboard/portfolio/${item.id}/edit`}>Edit</Link>
                         </DropdownMenuItem>
-                        <DropdownMenuItem>Delete</DropdownMenuItem>
+                        <DropdownMenuItem onClick={() => handleDeleteClick(item)}>Delete</DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>
                   </TableCell>
@@ -101,6 +140,21 @@ export default function PortfolioManagementPage() {
           </Table>
         </CardContent>
       </Card>
+      <AlertDialog open={showDeleteDialog} onOpenChange={setShowDeleteDialog}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+            <AlertDialogDescription>
+              This action cannot be undone. This will permanently delete the
+              portfolio item titled &quot;{itemToDelete?.title}&quot;.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction onClick={handleDeleteConfirm}>Delete</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </>
   );
 }

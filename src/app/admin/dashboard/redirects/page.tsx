@@ -1,3 +1,5 @@
+'use client';
+
 import Link from 'next/link';
 import { MoreHorizontal, PlusCircle } from 'lucide-react';
 import {
@@ -27,18 +29,44 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
+  DialogClose,
 } from "@/components/ui/dialog"
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { useState } from 'react';
+import { useToast } from '@/hooks/use-toast';
 
 // Mock data for redirects
-const redirects = [
+const initialRedirects = [
   { id: '1', from: '/old-service-page', to: '/services/new-service', type: '301' },
   { id: '2', from: '/about-us', to: '/why-us', type: '301' },
   { id: '3', from: '/promo/summer-sale', to: '/', type: '302' },
 ];
 
 export default function RedirectsPage() {
+  const [redirects, setRedirects] = useState(initialRedirects);
+  const [newRedirect, setNewRedirect] = useState({ from: '', to: '', type: '301' });
+  const { toast } = useToast();
+
+  const handleSaveRedirect = () => {
+    if (!newRedirect.from || !newRedirect.to) {
+      toast({
+        title: 'Error',
+        description: 'Please fill in both the old and new paths.',
+        variant: 'destructive',
+      });
+      return;
+    }
+    // Simulate saving the redirect
+    console.log('New redirect saved:', newRedirect);
+    toast({
+      title: 'Redirect Saved',
+      description: `Redirect from ${newRedirect.from} to ${newRedirect.to} has been created.`,
+    });
+    // In a real app, you would add it to the state after a successful API call.
+    // For now, we'll just log it and close the dialog.
+  };
+
   return (
     <>
       <div className="flex items-center">
@@ -66,19 +94,34 @@ export default function RedirectsPage() {
                         <Label htmlFor="from" className="text-right">
                         Old Path
                         </Label>
-                        <Input id="from" placeholder="/old/path" className="col-span-3" />
+                        <Input 
+                          id="from" 
+                          placeholder="/old/path" 
+                          className="col-span-3" 
+                          value={newRedirect.from}
+                          onChange={(e) => setNewRedirect({ ...newRedirect, from: e.target.value })}
+                        />
                     </div>
                     <div className="grid grid-cols-4 items-center gap-4">
                         <Label htmlFor="to" className="text-right">
                         New Path
                         </Label>
-                        <Input id="to" placeholder="/new/path" className="col-span-3" />
+                        <Input 
+                          id="to" 
+                          placeholder="/new/path" 
+                          className="col-span-3" 
+                          value={newRedirect.to}
+                          onChange={(e) => setNewRedirect({ ...newRedirect, to: e.target.value })}
+                        />
                     </div>
                      <div className="grid grid-cols-4 items-center gap-4">
-                        <Label htmlFor="to" className="text-right">
+                        <Label htmlFor="type" className="text-right">
                         Type
                         </Label>
-                        <Select>
+                        <Select
+                          value={newRedirect.type}
+                          onValueChange={(value) => setNewRedirect({ ...newRedirect, type: value })}
+                        >
                             <SelectTrigger className="col-span-3">
                                 <SelectValue placeholder="Select redirect type" />
                             </SelectTrigger>
@@ -90,7 +133,9 @@ export default function RedirectsPage() {
                     </div>
                     </div>
                     <DialogFooter>
-                    <Button type="submit">Save Redirect</Button>
+                      <DialogClose asChild>
+                        <Button type="submit" onClick={handleSaveRedirect}>Save Redirect</Button>
+                      </DialogClose>
                     </DialogFooter>
                 </DialogContent>
             </Dialog>

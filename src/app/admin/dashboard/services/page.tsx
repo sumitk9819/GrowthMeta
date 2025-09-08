@@ -56,7 +56,7 @@ export default function ServicesManagementPage() {
                   </TableCell>
                   <TableCell className="text-right">
                     <Button variant="outline" size="sm" asChild>
-                      <Link href="#">Edit</Link>
+                      <Link href={`/admin/dashboard/services/${encodeURIComponent(service.title)}/edit`}>Edit</Link>
                     </Button>
                   </TableCell>
                 </TableRow>

@@ -1,3 +1,5 @@
+'use client';
+
 import Link from 'next/link';
 import { MoreHorizontal, PlusCircle } from 'lucide-react';
 import {
@@ -21,8 +23,44 @@ import { Badge } from '@/components/ui/badge';
 import { blogPosts } from '@/lib/data';
 import Image from 'next/image';
 import { Input } from '@/components/ui/input';
+import { useState } from 'react';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
+import { useToast } from '@/hooks/use-toast';
+import type { BlogPost } from '@/lib/types';
 
 export default function BlogManagementPage() {
+  const [showDeleteDialog, setShowDeleteDialog] = useState(false);
+  const [postToDelete, setPostToDelete] = useState<BlogPost | null>(null);
+  const { toast } = useToast();
+
+  const handleDeleteClick = (post: BlogPost) => {
+    setPostToDelete(post);
+    setShowDeleteDialog(true);
+  };
+
+  const handleDeleteConfirm = () => {
+    if (!postToDelete) return;
+    // Here you would typically call an API to delete the post.
+    // For this demo, we'll just show a confirmation toast.
+    console.log(`Deleting post: ${postToDelete.title}`);
+    toast({
+      title: 'Post Deleted',
+      description: `The post "${postToDelete.title}" has been deleted.`,
+    });
+    setShowDeleteDialog(false);
+    setPostToDelete(null);
+    // You would also need to refetch the data or update the state to remove the item from the list.
+  };
+
   return (
     <>
       <div className="flex items-center">
@@ -83,7 +121,7 @@ export default function BlogManagementPage() {
                         <DropdownMenuItem asChild>
                            <Link href={`/admin/dashboard/blog/${post.id}/edit`}>Edit</Link>
                         </DropdownMenuItem>
-                        <DropdownMenuItem>Delete</DropdownMenuItem>
+                        <DropdownMenuItem onClick={() => handleDeleteClick(post)}>Delete</DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>
                   </TableCell>
@@ -93,6 +131,21 @@ export default function BlogManagementPage() {
           </Table>
         </CardContent>
       </Card>
+      <AlertDialog open={showDeleteDialog} onOpenChange={setShowDeleteDialog}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+            <AlertDialogDescription>
+              This action cannot be undone. This will permanently delete the
+              blog post titled &quot;{postToDelete?.title}&quot;.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction onClick={handleDeleteConfirm}>Delete</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </>
   );
 }

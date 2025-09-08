@@ -39,9 +39,6 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     { href: '/admin/dashboard/blog', icon: BookText, label: 'Blog Posts' },
     { href: '/admin/dashboard/services', icon: Package, label: 'Services' },
     { href: '/admin/dashboard/redirects', icon: Link2, label: 'Redirects' },
-    { href: '#', icon: FilePen, label: 'Content' },
-    { href: '#', icon: Users, label: 'Team' },
-    { href: '#', icon: LineChart, label: 'Analytics' },
     { href: '/admin/dashboard/settings', icon: Settings, label: 'Settings' },
   ];
 
