@@ -32,7 +32,7 @@ export default function Home() {
     <div className="flex flex-col min-h-[100dvh]">
       <section className="w-full py-20 md:py-32 lg:py-40 bg-white">
         <div className="container px-4 md:px-6">
-          <div className="grid gap-6 lg:grid-cols-2 lg:gap-16 items-center">
+          <div className="grid gap-10 lg:grid-cols-2 lg:gap-16 items-center">
             <div className="flex flex-col justify-center space-y-6">
               <div className="space-y-4">
                 <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl font-headline text-gray-800">
@@ -55,24 +55,14 @@ export default function Home() {
               </div>
             </div>
              <div className="flex justify-center items-center">
-              <div className="grid grid-cols-2 gap-8 text-center">
-                  <div className="space-y-2">
-                    <p className="text-4xl font-bold text-primary font-headline">300%</p>
-                    <p className="text-muted-foreground">ROI increase</p>
-                  </div>
-                   <div className="space-y-2">
-                    <p className="text-4xl font-bold text-primary font-headline">150+</p>
-                    <p className="text-muted-foreground">Happy Clients</p>
-                  </div>
-                   <div className="space-y-2">
-                    <p className="text-4xl font-bold text-accent font-headline">95%</p>
-                    <p className="text-muted-foreground">Client Retention</p>
-                  </div>
-                   <div className="space-y-2">
-                    <p className="text-4xl font-bold text-accent font-headline">24/7</p>
-                    <p className="text-muted-foreground">Support</p>
-                  </div>
-              </div>
+                <Image
+                    src="https://picsum.photos/600/400?random=50"
+                    width={600}
+                    height={400}
+                    alt="Data-driven marketing"
+                    data-ai-hint="digital marketing agency"
+                    className="rounded-lg shadow-xl"
+                />
             </div>
           </div>
         </div>
@@ -110,17 +100,17 @@ export default function Home() {
           </div>
           <div className="mx-auto grid items-start gap-8 sm:max-w-4xl sm:grid-cols-2 md:gap-12 lg:max-w-5xl lg:grid-cols-3 mt-12">
             {services.map((service) => (
-              <Card key={service.title} className="shadow-md hover:shadow-xl transition-shadow duration-300 border-t-4 border-transparent hover:border-primary">
+              <Card key={service.title} className="flex flex-col shadow-md hover:shadow-xl transition-shadow duration-300 border-t-4 border-transparent hover:border-primary">
                 <CardHeader className="items-start">
                   <div className="mb-4 bg-primary/10 rounded-md w-12 h-12 flex items-center justify-center">
                     <service.icon className="w-6 h-6 text-primary" />
                   </div>
                   <CardTitle className="font-headline text-xl text-left">{service.title}</CardTitle>
                 </CardHeader>
-                <CardContent>
+                <CardContent className="flex-grow">
                   <p className="text-muted-foreground text-left">{service.description}</p>
                 </CardContent>
-                 <CardFooter>
+                 <CardFooter className="mt-auto">
                     <Link href="/services" className="font-semibold text-primary hover:underline">
                         Learn More <ArrowRight className="inline-block ml-1 h-4 w-4" />
                     </Link>
