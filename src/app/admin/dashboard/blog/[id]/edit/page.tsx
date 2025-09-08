@@ -7,7 +7,8 @@ import BlogForm from '@/components/blog-form';
 import { blogPosts } from '@/lib/data';
 
 export default async function EditPostPage({ params }: { params: { id: string } }) {
-  const post = blogPosts.find((p) => p.id === params.id);
+  const awaitedParams = await params;
+  const post = blogPosts.find((p) => p.id === awaitedParams.id);
 
   if (!post) {
     notFound();

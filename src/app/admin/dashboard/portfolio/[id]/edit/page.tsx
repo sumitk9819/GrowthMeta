@@ -6,8 +6,9 @@ import { Button } from '@/components/ui/button';
 import PortfolioForm from '@/components/portfolio-form';
 import { portfolioItems } from '@/lib/data';
 
-export default function EditPortfolioItemPage({ params }: { params: { id: string } }) {
-  const item = portfolioItems.find((p) => p.id === params.id);
+export default async function EditPortfolioItemPage({ params }: { params: { id: string } }) {
+  const awaitedParams = await params;
+  const item = portfolioItems.find((p) => p.id === awaitedParams.id);
 
   if (!item) {
     notFound();
