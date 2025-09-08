@@ -49,14 +49,14 @@ export default function PortfolioPage() {
               {itemsByCategory(category).map((item) => (
                 <Link href={`/portfolio/${item.slug}`} key={item.id} className="group">
                   <Card className="overflow-hidden h-full flex flex-col transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
-                    <div className="relative">
+                    <div className="relative aspect-[3/2] w-full">
                       <Image
                         src={item.imageUrl}
-                        width={600}
-                        height={400}
                         alt={item.title}
+                        fill
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                         data-ai-hint="website project screenshot"
-                        className="w-full h-56 object-cover transition-transform duration-300 group-hover:scale-105"
+                        className="object-cover transition-transform duration-300 group-hover:scale-105"
                       />
                     </div>
                     <CardHeader>
@@ -76,5 +76,3 @@ export default function PortfolioPage() {
     </div>
   );
 }
-
-    

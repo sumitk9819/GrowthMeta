@@ -30,14 +30,16 @@ export default function BlogPage() {
         {publishedPosts.map((post) => (
           <Link href={`/blog/${post.slug}`} key={post.id} className="group block">
             <Card className="overflow-hidden h-full flex flex-col transform transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
-              <Image
-                src={post.imageUrl}
-                width={600}
-                height={400}
-                alt={post.imageAlt}
-                data-ai-hint="blog post header"
-                className="w-full h-56 object-cover transition-transform duration-300 group-hover:scale-105"
-              />
+              <div className="relative aspect-[3/2] w-full">
+                <Image
+                  src={post.imageUrl}
+                  fill
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                  alt={post.imageAlt}
+                  data-ai-hint="blog post header"
+                  className="object-cover transition-transform duration-300 group-hover:scale-105"
+                />
+              </div>
               <CardHeader>
                 <CardDescription>{new Date(post.publishDate).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</CardDescription>
                 <CardTitle className="font-headline text-xl group-hover:text-primary">{post.title}</CardTitle>

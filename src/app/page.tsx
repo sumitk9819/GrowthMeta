@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, CheckCircle, Star } from 'lucide-react';
+import dynamic from 'next/dynamic';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -14,18 +15,13 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { blogPosts, services, testimonials, clientLogos, faqs } from '@/lib/data';
 import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from '@/components/ui/carousel';
-import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from "@/components/ui/accordion"
+} from "@/components/ui/accordion";
+import TestimonialSection from '@/components/testimonial-section';
+
 
 export default function Home() {
   return (
@@ -62,6 +58,7 @@ export default function Home() {
                     alt="Data-driven marketing"
                     data-ai-hint="digital marketing agency"
                     className="rounded-lg shadow-xl"
+                    priority
                 />
             </div>
           </div>
@@ -171,54 +168,8 @@ export default function Home() {
               </div>
           </div>
       </section>
-
-      <section id="testimonials" className="w-full py-12 md:py-24 lg:py-32 bg-white">
-        <div className="container px-4 md:px-6">
-          <h2 className="text-3xl font-bold tracking-tighter text-center sm:text-5xl font-headline mb-12">
-            What Our Clients Say
-          </h2>
-          <Carousel
-            opts={{
-              align: 'start',
-              loop: true,
-            }}
-            className="w-full max-w-4xl mx-auto"
-          >
-            <CarouselContent>
-              {testimonials.map((testimonial, index) => (
-                <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/2">
-                  <div className="p-1 h-full">
-                    <Card className="h-full flex flex-col justify-between bg-secondary border-0">
-                        <CardContent className="pt-6 space-y-4">
-                          <div className="flex gap-0.5">
-                            {[...Array(5)].map((_, i) => (
-                              <Star key={i} className="w-5 h-5 fill-yellow-400 stroke-yellow-400" />
-                            ))}
-                          </div>
-                          <blockquote className="text-muted-foreground text-lg">
-                            &ldquo;{testimonial.quote}&rdquo;
-                          </blockquote>
-                        </CardContent>
-                        <CardHeader className="flex flex-row items-center gap-4">
-                          <Avatar>
-                            <AvatarImage src={testimonial.avatarUrl} alt={testimonial.name} />
-                            <AvatarFallback>{testimonial.name.charAt(0)}</AvatarFallback>
-                          </Avatar>
-                          <div>
-                            <CardTitle className="text-base">{testimonial.name}</CardTitle>
-                            <CardDescription>{testimonial.title}</CardDescription>
-                          </div>
-                        </CardHeader>
-                    </Card>
-                  </div>
-                </CarouselItem>
-              ))}
-            </CarouselContent>
-            <CarouselPrevious className="-left-4 md:-left-12" />
-            <CarouselNext className="-right-4 md:-right-12" />
-          </Carousel>
-        </div>
-      </section>
+      
+      <TestimonialSection testimonials={testimonials} />
 
       <section id="portfolio" className="w-full py-12 md:py-24 lg:py-32 bg-secondary">
         <div className="container px-4 md:px-6">
@@ -234,14 +185,16 @@ export default function Home() {
             {blogPosts.filter(p => p.status === 'published').slice(0, 3).map((item) => (
               <Link href={`/blog/${item.slug}`} key={item.id} className="group block">
                 <Card className="overflow-hidden h-full transform transition-all duration-300 hover:shadow-xl hover:-translate-y-2 flex flex-col">
-                  <Image
-                    src={item.imageUrl}
-                    width={600}
-                    height={400}
-                    alt={item.imageAlt}
-                    data-ai-hint="website project screenshot"
-                    className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
+                  <div className="relative aspect-[3/2] w-full">
+                    <Image
+                      src={item.imageUrl}
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      alt={item.imageAlt}
+                      data-ai-hint="website project screenshot"
+                      className="object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+                  </div>
                   <CardHeader>
                     <CardDescription>{new Date(item.publishDate).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</CardDescription>
                     <CardTitle className="font-headline group-hover:text-primary transition-colors">{item.title}</CardTitle>
