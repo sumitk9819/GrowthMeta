@@ -15,6 +15,7 @@ import {
   Menu,
   FilePen,
   Link2,
+  Star,
 } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
